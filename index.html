@@ -284,7 +284,7 @@
 
   <main class="wrap">
 
-    <section id="roadmap">
+    <section id="zh-roadmap">
       <div class="sec-head">
         <div><div class="sec-kicker">01 / HOW I WORK</div><h2>从客户问题到方案落地</h2></div>
         <p>售前不是写文档，而是让客户在决策前就「看得见」方案长什么样、要花多少钱、分几步落地。</p>
@@ -308,7 +308,7 @@
       <div class="note"><strong>数字口径说明：</strong>全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据；案例 03 为可运行原型，尚未上线。页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</div>
     </section>
 
-    <section id="cases">
+    <section id="zh-cases">
       <div class="sec-head">
         <div><div class="sec-kicker">02 / SELECTED CASES</div><h2>三个案例：问题 → 方案 → 演示 → 采纳</h2></div>
         <p>每个案例都按售前最关心的四步展开：客户痛点是什么、方案怎么设计、拿什么演示、最后是否被采纳。</p>
@@ -439,7 +439,7 @@
       </div>
     </article>
 
-    <section id="proposal">
+    <section id="zh-proposal">
       <div class="sec-head">
         <div><div class="sec-kicker">03 / SCOPING &amp; QUOTATION</div><h2>方案与报价：从诊断走到可报价的范围</h2></div>
         <p>售前的能力不止在「做出来」，更在把模糊需求拆成可交付、可分期、可估价的实施范围。</p>
@@ -471,7 +471,7 @@
       </div>
     </section>
 
-    <section id="insight">
+    <section id="zh-insight">
       <div class="sec-head">
         <div><div class="sec-kicker">04 / CLIENT INSIGHT</div><h2>客户经营与需求洞察</h2></div>
         <p>三年加拿大银行个人与商业（小企业）客户服务经验，是「听懂客户、挖掘需求、推动成交」的直接证明。</p>
@@ -497,7 +497,7 @@
       <div class="insight-summary"><strong>能力映射：</strong>银行与奢侈品客户服务训练的是同一件事——在客户说不清需求时，通过提问澄清真实目标、给出可接受的方案、并持续跟进到成交。这正是售前/客户方向最核心的底层能力。</div>
     </section>
 
-    <section id="contact">
+    <section id="zh-contact">
       <div class="sec-head">
         <div><div class="sec-kicker">05 / CONTACT</div><h2>能力与方法</h2></div>
       </div>
@@ -540,7 +540,7 @@
 
   <main class="wrap">
 
-    <section id="roadmap">
+    <section id="en-roadmap">
       <div class="sec-head">
         <div><div class="sec-kicker">01 / HOW I WORK</div><h2>From client problem to adopted solution</h2></div>
         <p>Presales is not about writing documents. It is about letting decision-makers see the solution, its cost and its rollout path before they commit.</p>
@@ -564,7 +564,7 @@
       <div class="note"><strong>Data note:</strong> All interview, documentation and review figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers and demonstration data; Case 03 is a working prototype, not a deployed product. This page is desensitized and contains no company name, real employee names or live supplier pricing.</div>
     </section>
 
-    <section id="cases">
+    <section id="en-cases">
       <div class="sec-head">
         <div><div class="sec-kicker">02 / SELECTED CASES</div><h2>Three cases: Problem → Solution → Demo → Adoption</h2></div>
         <p>Each case follows the four steps presales teams care about: the client pain, the design, the demonstrable artifact and the adoption outcome.</p>
@@ -692,7 +692,7 @@
       </div>
     </article>
 
-    <section id="proposal">
+    <section id="en-proposal">
       <div class="sec-head">
         <div><div class="sec-kicker">03 / SCOPING &amp; QUOTATION</div><h2>From diagnosis to a quotable scope</h2></div>
         <p>Presales value goes beyond building: turning an open-ended request into a phased, bounded and priced implementation.</p>
@@ -724,7 +724,7 @@
       </div>
     </section>
 
-    <section id="insight">
+    <section id="en-insight">
       <div class="sec-head">
         <div><div class="sec-kicker">04 / CLIENT INSIGHT</div><h2>Client communication &amp; needs discovery</h2></div>
         <p>Three years serving personal and commercial (small-business) clients at Bank of Montreal—direct evidence of discovery, consultation and closing.</p>
@@ -750,7 +750,7 @@
       <div class="insight-summary"><strong>Transferable capability:</strong> Banking and luxury client advisory train the same core skill—asking the right questions when the client cannot yet articulate the need, shaping an acceptable solution and following through to decision. That is the foundation of presales and client-facing delivery.</div>
     </section>
 
-    <section id="contact">
+    <section id="en-contact">
       <div class="sec-head">
         <div><div class="sec-kicker">05 / CAPABILITIES &amp; CONTACT</div><h2>Capabilities &amp; background</h2></div>
       </div>
@@ -778,12 +778,13 @@
     document.getElementById("btn-zh").classList.toggle("active", l !== "en");
     document.getElementById("btn-en").classList.toggle("active", l === "en");
     try { localStorage.setItem("portfolio_lang", l); } catch (e) {}
+    var prefix = (l === "en") ? "en-" : "zh-";
+    document.querySelectorAll(".nav-links a[href^='#']").forEach(function(a) {
+      var key = a.getAttribute("href").replace(/^#(?:zh-|en-)?/, "");
+      a.setAttribute("href", "#" + prefix + key);
+    });
     if (typeof refreshDemos === "function") refreshDemos();
   }
-  try {
-    if (localStorage.getItem("portfolio_lang") === "en") setLang("en");
-  } catch (e) {}
-
   /* Tabs */
   document.querySelectorAll(".tabset").forEach(function(set) {
     set.querySelectorAll(".tab-btn").forEach(function(btn) {
@@ -890,8 +891,8 @@
       log.appendChild(d);
       log.scrollTop = log.scrollHeight;
     }
-    function answer(q) {
-      var isEn = document.documentElement.lang === "en";
+    function answer(q, forceLang) {
+      var isEn = (forceLang || document.documentElement.lang) === "en";
       var pack = isEn ? QA.en : QA.zh;
       push("u", q);
       var hit = null;
@@ -923,9 +924,12 @@
     }
     chat.querySelector(".chat-send").addEventListener("click", send);
     chat.querySelector(".chat-input").addEventListener("keydown", function(e) { if (e.key === "Enter") send(); });
-    answer((document.documentElement.lang === "en") ? QA.en.inScope1[0] : QA.zh.inScope1[0]);
+    var chatLang = chat.closest(".en") ? "en" : "zh";
+    answer(chatLang === "en" ? QA.en.inScope1[0] : QA.zh.inScope1[0], chatLang);
   });
-  refreshDemos();
+  var savedLang = "zh";
+  try { if (localStorage.getItem("portfolio_lang") === "en") savedLang = "en"; } catch (e) {}
+  setLang(savedLang);
 </script>
 </body>
 </html>
