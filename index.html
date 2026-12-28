@@ -3,999 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>周玫漪 · 售前与数字化方案作品集 | Meiyi (Cici) Zhou · Presales &amp; Solution Portfolio</title>
-<meta name="description" content="把模糊的业务问题，翻译成客户和管理层看得懂、愿意买单的方案，并推动落地。岗位文档体系、供应商评估看板、OnboardBot RAG 原型与方案报价方法论。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23162C50'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23E85D2A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E85D2A'/%3E%3C/svg%3E">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  :root {
-    --navy:#162C50; --navy2:#1F3864; --deep:#0E1E38;
-    --accent:#E85D2A; --accent-soft:#FFF0E8; --accent-line:#F5C9B4;
-    --paper:#F7F6F2; --white:#FFFFFF; --ink:#141C2B; --muted:#5B6878;
-    --line:#E1DFD8; --line2:#D3D7DE; --ok:#1F6B50; --ok-bg:#EAF5F0;
-    --serif:Georgia,"Times New Roman","Songti SC",serif;
-    --sans:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  }
-  html { scroll-behavior:smooth; }
-  body { font-family:var(--sans); background:var(--paper); color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-  .inner { max-width:1140px; margin:0 auto; padding:0 32px; }
-
-  /* TOP PROGRESS + NAV */
-  .progress { position:fixed; top:0; left:0; height:3px; width:0; background:var(--accent); z-index:90; transition:width .08s linear; }
-  .nav { position:sticky; top:0; z-index:70; background:rgba(247,246,242,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-  .nav-in { max-width:1140px; margin:0 auto; padding:0 32px; height:64px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
-  .brand { display:flex; align-items:baseline; gap:8px; font-weight:800; font-size:16px; letter-spacing:-.3px; color:var(--navy); }
-  .brand .star { color:var(--accent); font-size:20px; line-height:1; }
-  .brand small { font-size:11px; font-weight:600; color:var(--muted); letter-spacing:1px; }
-  .nav-links { display:flex; align-items:center; gap:22px; font-size:12.5px; }
-  .nav-links a { color:var(--muted); text-decoration:none; position:relative; padding:4px 0; transition:color .2s; white-space:nowrap; }
-  .nav-links a::after { content:""; position:absolute; left:0; right:100%; bottom:0; height:2px; background:var(--accent); transition:right .25s ease; }
-  .nav-links a:hover, .nav-links a.on { color:var(--navy); }
-  .nav-links a:hover::after, .nav-links a.on::after { right:0; }
-  .langbar { display:flex; gap:3px; background:#EAE8E2; padding:3px; border-radius:20px; }
-  .langbar button { border:0; background:transparent; color:var(--muted); font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:16px; cursor:pointer; }
-  .langbar button.active { background:var(--navy); color:#fff; }
-  .en-t { display:none; }
-  html[lang="en"] .zh-t { display:none; }
-  html[lang="en"] .en-t { display:inline; }
-
-  /* HERO: editorial, asymmetric */
-  .hero { padding:76px 0 0; position:relative; overflow:hidden; }
-  .hero-grid { display:grid; grid-template-columns:1.35fr .65fr; gap:36px; align-items:center; }
-  .hero .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:11px; font-weight:800; letter-spacing:2.4px; color:var(--accent); text-transform:uppercase; margin-bottom:20px; }
-  .hero .eyebrow::before { content:""; width:26px; height:2px; background:var(--accent); }
-  .hero h1 { font-size:clamp(34px,4.5vw,58px); line-height:1.2; font-weight:800; letter-spacing:-1.6px; color:var(--navy); }
-  .hero h1 .hl { background-image:linear-gradient(transparent 66%,rgba(232,93,42,.28) 66%); padding:0 3px; }
-  .hero h1 .star { color:var(--accent); font-family:var(--serif); font-size:.8em; }
-  .hero .lead { font-size:15px; color:var(--muted); max-width:640px; margin-top:22px; }
-  .hero .role { display:inline-flex; align-items:center; gap:9px; margin-top:24px; font-size:12.5px; font-weight:700; color:var(--navy); background:var(--white); border:1px solid var(--line); padding:8px 15px; border-radius:4px; }
-  .hero .role::before { content:""; width:8px; height:8px; background:var(--accent); border-radius:50%; }
-  .hero-contacts { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:28px; font-size:12px; color:var(--muted); }
-  .hero-contacts a { text-decoration:none; border-bottom:1px solid var(--line2); }
-  .hero-contacts a:hover { color:var(--accent); border-color:var(--accent); }
-  .hero-art { position:relative; aspect-ratio:1; max-width:340px; justify-self:end; }
-  .hero-art svg { width:100%; height:100%; overflow:visible; }
-  .spin-slow { transform-origin:170px 170px; animation:spin 34s linear infinite; }
-  .spin-rev  { transform-origin:170px 170px; animation:spin 46s linear infinite reverse; }
-  @keyframes spin { to { transform:rotate(360deg); } }
-  .hero-art .mid-label { font-family:var(--serif); font-size:21px; font-weight:700; fill:var(--navy); letter-spacing:.6px; }
-  .hero-art .mid-sub { font-size:9px; fill:var(--accent); letter-spacing:2.4px; font-weight:700; }
-  .hero-strip { margin-top:58px; background:var(--navy); color:#fff; }
-  .hero-strip-in { display:grid; grid-template-columns:repeat(4,1fr); }
-  .strip-item { padding:22px 26px; border-right:1px solid rgba(255,255,255,.13); }
-  .strip-item:first-child { padding-left:0; }
-  .strip-item:last-child { border-right:0; }
-  .strip-item b { display:block; font-family:var(--serif); font-size:31px; line-height:1.15; color:#fff; letter-spacing:-.5px; }
-  .strip-item b em { font-style:normal; color:#F29A72; font-size:.65em; }
-  .strip-item span { font-size:11.5px; color:#B9C9DF; }
-
-  /* SECTION */
-  .sec { position:relative; padding:84px 0; border-bottom:1px solid var(--line); }
-  .sec.dark { background:var(--deep); color:#fff; border-bottom:0; }
-  .wm { position:absolute; right:24px; top:16px; font-family:var(--serif); font-size:170px; line-height:1; font-weight:700; color:rgba(22,44,80,.045); pointer-events:none; user-select:none; }
-  .sec.dark .wm { color:rgba(255,255,255,.045); }
-  .sec-head { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:end; margin-bottom:44px; }
-  .sec-kicker { font-size:11px; font-weight:800; letter-spacing:2.4px; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
-  .sec-head h2 { font-size:clamp(24px,2.8vw,34px); line-height:1.28; letter-spacing:-.7px; color:var(--navy); font-weight:800; }
-  .sec.dark .sec-head h2 { color:#fff; }
-  .sec-head p { font-size:13.5px; color:var(--muted); max-width:480px; justify-self:end; }
-  .sec.dark .sec-head p { color:#AFC0D8; }
-  .sec-head::after { content:""; position:absolute; left:0; right:0; bottom:-16px; height:1px; background:var(--line); }
-  .sec.dark .sec-head::after { background:rgba(255,255,255,.16); }
-
-  /* ROADMAP: drawn SVG flow */
-  .flow-wrap { position:relative; z-index:1; }
-  .flow-line { width:100%; height:64px; display:block; margin-bottom:-8px; }
-  .flow-line path { fill:none; stroke:rgba(22,44,80,.14); stroke-width:2; }
-  .flow-line path.live { stroke:var(--accent); stroke-width:2.5; stroke-dasharray:1000; stroke-dashoffset:1000; transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1); }
-  .flow-wrap.drawn .flow-line path.live { stroke-dashoffset:0; }
-  .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
-  .step { padding-top:6px; }
-  .step .sn { font-family:var(--serif); font-size:26px; font-weight:700; color:var(--navy); line-height:1; }
-  .step:last-child .sn { color:var(--accent); }
-  .step h4 { font-size:15px; color:var(--navy); margin:10px 0 6px; font-weight:800; }
-  .step p { font-size:12px; color:var(--muted); }
-  .step .chip { display:inline-block; margin-top:10px; font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line); padding:2px 9px; border-radius:3px; }
-  .note { margin-top:34px; background:var(--white); border-left:3px solid var(--accent); padding:13px 18px; font-size:12.5px; color:#645A52; }
-  .note strong { color:var(--navy); }
-
-  /* CASE: asymmetric editorial */
-  .case { position:relative; z-index:1; display:grid; grid-template-columns:280px 1fr; gap:44px; padding:46px 0; border-top:2px solid var(--navy); }
-  .case-side { position:sticky; top:88px; align-self:start; }
-  .case-no { display:block; font-family:var(--serif); font-size:44px; font-weight:700; line-height:1; color:var(--navy); letter-spacing:-1px; }
-  .case-no .tag-mini { font-family:var(--sans); font-size:10px; letter-spacing:1.6px; font-weight:800; color:var(--accent); display:block; margin-bottom:8px; }
-  .case-side h3 { font-size:20px; line-height:1.35; color:var(--navy); margin:16px 0 8px; font-weight:800; }
-  .case-side .sub { font-size:12px; color:var(--muted); }
-  .badge { display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:11px; font-weight:800; color:var(--ok); background:var(--ok-bg); border:1px solid #BFE0D2; padding:5px 11px; border-radius:3px; }
-  .badge::before { content:"✓"; }
-  .badge.alt { color:var(--accent); background:var(--accent-soft); border-color:var(--accent-line); }
-  .badge.alt::before { content:"◈"; }
-  .journey { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2); }
-  .j-item { padding:15px 16px 16px 0; }
-  .j-label { font-size:10.5px; font-weight:800; letter-spacing:1.2px; color:var(--accent); display:flex; align-items:center; gap:6px; }
-  .j-label::before { content:""; width:12px; height:2px; background:var(--accent); }
-  .j-item p { font-size:12px; color:var(--ink); margin-top:6px; line-height:1.6; }
-  .case-main { padding-top:22px; }
-  .demo-title { font-size:13px; font-weight:800; color:var(--navy); margin:24px 0 10px; display:flex; align-items:center; gap:8px; }
-  .demo-title::before { content:""; width:3px; height:14px; background:var(--accent); }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
-  .tag { font-size:11px; color:var(--navy2); background:#ECEEF2; padding:3px 9px; border-radius:3px; }
-  .tag.green { color:var(--ok); background:var(--ok-bg); }
-
-  /* TABS */
-  .tab-btns { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
-  .tab-btn { border:1px solid var(--line2); background:transparent; color:var(--muted); font-size:12px; font-weight:700; padding:7px 14px; border-radius:3px; cursor:pointer; transition:all .18s; }
-  .tab-btn.active { background:var(--navy); border-color:var(--navy); color:#fff; }
-  .tab-panel { display:none; animation:fadeUp .3s ease; }
-  .tab-panel.active { display:block; }
-  @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-  .compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .cmp { border:1px solid var(--line); background:var(--white); padding:15px 17px; }
-  .cmp.after { background:#F1F8F4; border-color:#C7E4D8; }
-  .cmp .lbl { font-size:10px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:7px; color:#8A6A5C; }
-  .cmp.after .lbl { color:var(--ok); }
-  .cmp p { font-size:12.5px; }
-
-  /* BOARD */
-  .demo, .chat { border:1px solid var(--line2); background:var(--white); }
-  .demo-hd, .chat-hd { padding:11px 16px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-  .demo-hd b, .chat-hd b { font-size:12px; letter-spacing:.4px; }
-  .demo-hd .warn, .chat-hd .warn { font-size:10.5px; color:#F6B495; border:1px solid rgba(255,255,255,.28); padding:2px 8px; border-radius:3px; }
-  .demo-ctrl { padding:11px 16px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .demo-ctrl .lbl { font-size:11.5px; color:var(--muted); }
-  .role-btn { border:1px solid var(--line2); background:var(--paper); color:var(--muted); font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:3px; cursor:pointer; }
-  .role-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .demo-note { padding:8px 16px; font-size:11.5px; color:var(--muted); background:#FCF8F5; border-bottom:1px solid var(--accent-line); }
-  .board { padding:12px 16px 16px; }
-  .board-row { display:grid; grid-template-columns:44px 1fr 62px 36px; align-items:center; gap:10px; padding:5px 0; border-bottom:1px dashed #E4E3DE; font-size:12px; }
-  .board-row:last-child { border-bottom:0; }
-  .board-row .sid { font-weight:800; color:var(--navy); }
-  .bar-track { height:8px; background:#ECEEF2; }
-  .bar-fill { height:100%; background:var(--navy2); transition:width .5s cubic-bezier(.2,.7,.2,1); }
-  .board-row.top .bar-fill { background:var(--accent); }
-  .board-row .score { font-weight:800; color:var(--navy); text-align:right; }
-  .board-row .rk { font-size:10.5px; color:var(--muted); text-align:right; }
-  .board-row.top .rk { color:var(--accent); font-weight:800; }
-  .mods { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); }
-  .mod { background:var(--white); padding:10px 12px; font-size:11px; color:var(--muted); }
-  .mod b { color:var(--navy); display:block; font-size:11.5px; margin-bottom:2px; }
-
-  /* CHAT */
-  .chat-qs { padding:11px 16px; display:flex; flex-wrap:wrap; gap:7px; border-bottom:1px solid var(--line); }
-  .q-btn { border:1px solid var(--line2); background:var(--paper); color:var(--navy); font-size:11.5px; padding:5px 11px; border-radius:3px; cursor:pointer; }
-  .q-btn:hover { border-color:var(--accent); color:var(--accent); }
-  .chat-input-row { display:flex; gap:8px; padding:10px 16px; border-bottom:1px solid var(--line); }
-  .chat-input { flex:1; border:1px solid var(--line2); padding:7px 11px; font-size:12px; font-family:inherit; }
-  .chat-send { border:0; background:var(--navy); color:#fff; font-size:12px; font-weight:700; padding:7px 16px; cursor:pointer; }
-  .chat-send:hover { background:var(--accent); }
-  .chat-log { padding:14px 16px; min-height:128px; background:#FAFAF8; }
-  .msg { margin-bottom:10px; }
-  .msg:last-child { margin-bottom:0; }
-  .msg .who { font-size:10px; font-weight:800; letter-spacing:1px; color:var(--muted); margin-bottom:3px; }
-  .msg.u .who { color:var(--navy); }
-  .msg .bubble { display:inline-block; max-width:100%; padding:8px 12px; font-size:12px; line-height:1.65; }
-  .msg.u .bubble { background:#E9ECF3; color:var(--navy); }
-  .msg.a .bubble { background:#fff; border:1px solid var(--line); color:var(--ink); }
-  .msg.refuse .bubble { background:var(--accent-soft); border:1px solid var(--accent-line); color:#7A452D; }
-  .msg .meta-line { font-size:10.5px; color:var(--muted); margin-top:4px; }
-
-  /* PROPOSAL (dark) */
-  .phase-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,.14); margin-top:8px; }
-  .phase { background:var(--deep); padding:26px 24px; }
-  .phase .wk { font-family:var(--serif); font-size:13px; color:#F29A72; letter-spacing:1px; }
-  .phase h4 { font-size:17px; color:#fff; margin:8px 0 12px; }
-  .phase ul { list-style:none; font-size:12.5px; color:#D0DCEB; }
-  .phase li { padding:4px 0 4px 15px; position:relative; }
-  .phase li::before { content:"▪"; position:absolute; left:0; color:var(--accent); }
-  .phase .deliver { margin-top:14px; padding-top:10px; border-top:1px dashed rgba(255,255,255,.2); font-size:11.5px; color:#9FB2CC; }
-  .phase .deliver b { color:#F29A72; }
-  .quote { margin-top:28px; border:1px solid rgba(255,255,255,.2); border-left:4px solid var(--accent); padding:24px 28px; display:grid; grid-template-columns:280px 1fr; gap:28px; align-items:center; }
-  .quote .q-t { font-size:10.5px; font-weight:800; letter-spacing:2px; color:#F29A72; }
-  .quote .q-v { font-family:var(--serif); font-size:36px; line-height:1.2; color:#fff; margin-top:4px; }
-  .quote p { font-size:12.5px; color:#C2D0E3; }
-  .quote strong { color:#fff; }
-
-  /* INSIGHT */
-  .insight-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
-  .ins { border-top:2px solid var(--navy); padding-top:18px; }
-  .ins .big { font-family:var(--serif); font-size:40px; line-height:1.1; color:var(--navy); letter-spacing:-1px; }
-  .ins .big span { color:var(--accent); font-size:.55em; }
-  .ins h4 { font-size:14px; color:var(--navy); margin:12px 0 6px; }
-  .ins p { font-size:12.5px; color:var(--muted); }
-  .insight-summary { margin-top:32px; background:var(--accent-soft); border-left:3px solid var(--accent); padding:15px 20px; font-size:13px; color:#685347; }
-
-  /* CAPS + FOOT */
-  .caps { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
-  .cap h4 { font-size:14px; color:var(--navy); padding-bottom:10px; border-bottom:1px solid var(--line2); margin-bottom:10px; }
-  .cap p { font-size:12.5px; color:var(--muted); }
-  .foot { background:var(--deep); color:#9FB2CC; padding:36px 0; font-size:11.5px; line-height:1.9; }
-  .foot-in { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-  .foot b { color:#fff; }
-  .foot a { color:#F29A72; text-decoration:none; }
-
-  /* REVEAL */
-  .reveal { opacity:0; transform:translateY(20px); transition:opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity:1; transform:none; }
-  .delay-1 { transition-delay:.08s; } .delay-2 { transition-delay:.16s; } .delay-3 { transition-delay:.24s; } .delay-4 { transition-delay:.32s; }
-
-  /* LANG */
-  .en { display:none; }
-  html[lang="en"] .zh { display:none; }
-  html[lang="en"] .en { display:block; }
-  html[lang="en"] body { font-family:"Inter","Calibri","Segoe UI",var(--sans); }
-  html[lang="en"] .hero h1 { font-family:var(--serif); font-weight:700; letter-spacing:-1px; }
-  html[lang="en"] .sec-head h2 { font-family:var(--serif); font-weight:700; }
-
-  @media (max-width:960px) {
-    .hero-grid { grid-template-columns:1fr; }
-    .hero-art { display:none; }
-    .hero-strip-in { grid-template-columns:repeat(2,1fr); }
-    .strip-item { border-bottom:1px solid rgba(255,255,255,.13); }
-    .flow { grid-template-columns:repeat(2,1fr); }
-    .flow-line { display:none; }
-    .case { grid-template-columns:1fr; gap:20px; }
-    .case-side { position:static; }
-    .journey { grid-template-columns:repeat(2,1fr); }
-    .sec-head, .quote { grid-template-columns:1fr; }
-    .sec-head p { justify-self:start; }
-    .phase-grid, .insight-grid, .caps { grid-template-columns:1fr; }
-  }
-  @media (max-width:620px) {
-    .inner, .nav-in { padding:0 16px; }
-    .nav-links { gap:12px; font-size:11.5px; }
-    .nav-links .opt { display:none; }
-    .hero { padding-top:46px; }
-    .hero-strip { margin-top:38px; }
-    .sec { padding:58px 0; }
-    .wm { font-size:100px; }
-    .journey, .compare, .mods { grid-template-columns:1fr; }
-    .board-row { grid-template-columns:38px 1fr 54px 32px; gap:7px; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    .reveal { opacity:1; transform:none; transition:none; }
-    .spin-slow, .spin-rev { animation:none; }
-    .flow-line path.live { stroke-dashoffset:0; transition:none; }
-  }
-  @media print {
-    .nav, .progress { display:none; }
-    .reveal { opacity:1; transform:none; }
-    .sec.dark, .hero-strip, .foot { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  }
-</style>
+<title>周玫漪 · 售前与数字化方案作品集 | Meiyi (Cici) Zhou · Presales Portfolio</title>
+<meta name="description" content="把模糊的业务问题，翻译成客户和管理层看得懂、愿意买单的方案，并推动落地。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1117'%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23D8FF4D' stroke-width='4'%3E%3Ccircle cx='32' cy='32' r='5' fill='%232546F5'%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="progress" id="progress"></div>
+<div class="curtain"><i></i><i></i><i></i></div>
+<div class="progress"></div>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="mark"><b>Z</b></span> <span class="zh-t">周玫漪 · Cici Zhou</span><span class="en-t">Meiyi (Cici) Zhou</span></a>
+  <div class="nav-links">
+    <a href="index.html"><span class="zh-t">首页</span><span class="en-t">Home</span></a>
+    <a href="case-01.html"><span class="zh-t">案例 01</span><span class="en-t">Case 01</span></a>
+    <a href="case-02.html"><span class="zh-t">案例 02</span><span class="en-t">Case 02</span></a>
+    <a href="case-03.html"><span class="zh-t">案例 03</span><span class="en-t">Case 03</span></a>
+    <a href="proposal.html"><span class="zh-t">方案与报价</span><span class="en-t">Scope & Pricing</span></a>
+    <a href="insight.html"><span class="zh-t">客户洞察</span><span class="en-t">Client Insight</span></a>
+  </div>
+  <div class="langbar"><button data-lang="zh" class="active">中</button><button data-lang="en">EN</button></div>
+</div></nav>
 
-<nav class="nav">
-  <div class="nav-in">
-    <div class="brand"><span class="star">✳</span><span>Meiyi (Cici) Zhou</span><small>PRESALES</small></div>
-    <div class="nav-links">
-      <a href="#roadmap" class="opt"><span class="zh-t">方法路线</span><span class="en-t">Roadmap</span></a>
-      <a href="#cases" class="opt"><span class="zh-t">案例</span><span class="en-t">Cases</span></a>
-      <a href="#proposal" class="opt"><span class="zh-t">方案与报价</span><span class="en-t">Scoping</span></a>
-      <a href="#insight" class="opt"><span class="zh-t">客户洞察</span><span class="en-t">Client Insight</span></a>
-      <a href="#contact"><span class="zh-t">联系</span><span class="en-t">Contact</span></a>
-      <div class="langbar">
-        <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
-      </div>
+<section class="hero"><div class="inner hero-in">
+  <div>
+    <div class="eyebrow"><span class="zh-t">PRESALES · SOLUTION DESIGN · STAKEHOLDER DELIVERY</span><span class="en-t">PRESALES · SOLUTION DESIGN · STAKEHOLDER DELIVERY</span></div>
+    <h1><span class="zh-t">把模糊的业务问题，</span><span class="en-t">Turning fuzzy business</span><br><span class="hl"><span><span class="zh-t">翻译成看得懂的方案</span><span class="en-t">problems into solutions</span></span></span><br><span class="zh-t">并推动落地。</span><span class="en-t">stakeholders can understand, approve and adopt.</span> <span class="star">*</span></h1>
+    <p class="lead"><span class="zh-t">周玫漪 · 售前与数字化方案作品集。从需求访谈、流程诊断、可点击演示到范围报价与领导采纳，展示完整的「客户问题 → 方案落地」闭环。</span><span class="en-t">Meiyi (Cici) Zhou · Presales & Solution Portfolio. From discovery interviews and process diagnosis to clickable demos, scoped pricing and leadership adoption.</span></p>
+    <div class="role"><span class="zh-t">目标岗位：售前顾问 / 解决方案顾问 / 业务分析与客户实施</span><span class="en-t">Target roles: Presales Consultant / Solution Consultant / Business Analyst & Client Delivery</span></div>
+    <div class="hero-cta">
+      <a class="btn lime ripple" href="case-02.html"><span class="zh-t">看供应商看板演示</span><span class="en-t">Explore the dashboard demo</span> <span class="arr">→</span></a>
+      <a class="btn ghost ripple" href="proposal.html"><span class="zh-t">方案与报价方法</span><span class="en-t">See scoping & pricing</span> <span class="arr">→</span></a>
+    </div>
+    <div class="hero-contacts">
+      <a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a>
+      <span>+86 152 1471 6025</span><span>+1 250 508 5610</span>
+      <span><span class="zh-t">现居中国 · 可赴浙江 / 杭州</span><span class="en-t">Based in China · Open to relocation to Calgary</span></span>
     </div>
   </div>
-</nav>
-
-<!-- ==================== ZH ==================== -->
-<div class="zh">
-  <header class="hero">
-    <div class="inner">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Presales · Solution Design · Stakeholder Delivery</div>
-          <h1>把模糊的业务问题，<br>翻译成客户和管理层<br><span class="hl">看得懂、愿意买单</span>的方案<span class="star">*</span><br>并推动落地。</h1>
-          <p class="lead">周玫漪 · 售前与数字化方案作品集。从需求访谈、流程诊断、可点击演示到范围报价与领导采纳，展示完整的「客户问题 → 方案落地」闭环。</p>
-          <div class="role">目标岗位：售前顾问 / 解决方案顾问 / 业务分析与客户实施</div>
-          <div class="hero-contacts">
-            <a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a>
-            <span>+86 152 1471 6025</span><span>+1 250 508 5610</span>
-            <span>现居中国 · 可赴浙江 / 杭州</span>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 340 340">
-            <g class="spin-slow">
-              <circle cx="170" cy="170" r="148" fill="none" stroke="#162C50" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 7"/>
-              <circle cx="170" cy="170" r="120" fill="none" stroke="#E85D2A" stroke-opacity=".45" stroke-width="1.2"/>
-              <circle cx="170" cy="22" r="5" fill="#E85D2A"/>
-              <circle cx="290" cy="170" r="4" fill="#162C50"/>
-              <circle cx="170" cy="318" r="4" fill="#162C50"/>
-              <circle cx="50" cy="170" r="4" fill="#162C50"/>
-            </g>
-            <g class="spin-rev">
-              <circle cx="170" cy="170" r="92" fill="none" stroke="#162C50" stroke-opacity=".32" stroke-width="1"/>
-              <rect x="164" y="76" width="12" height="12" transform="rotate(45 170 82)" fill="#E85D2A"/>
-            </g>
-            <circle cx="170" cy="170" r="70" fill="#FFFFFF" stroke="#E1DFD8" stroke-width="1"/>
-            <text x="170" y="164" text-anchor="middle" class="mid-label">Problem</text>
-            <text x="170" y="186" text-anchor="middle" class="mid-sub">→ SOLUTION</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-    <div class="hero-strip">
-      <div class="inner hero-strip-in">
-        <div class="strip-item"><b>47<em> 场</em></b><span>岗位访谈 · 两人团队共同牵头</span></div>
-        <div class="strip-item"><b>233<em> 份</em></b><span>岗位文件复核与一致性审查</span></div>
-        <div class="strip-item"><b>9<em> 项</em></b><span>流程痛点 · 13 周三阶段路线</span></div>
-        <div class="strip-item"><b>4<em> 项</em></b><span>核心交付获公司领导采纳</span></div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="sec" id="zh-roadmap">
-      <div class="wm">01</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">01 / How I work</div><h2>从客户问题到方案落地</h2></div>
-          <p>售前不是写文档，而是让客户在决策前就「看得见」方案长什么样、要花多少钱、分几步落地。</p>
-        </div>
-        <div class="flow-wrap reveal" id="zh-flow">
-          <svg class="flow-line" viewBox="0 0 1000 64" preserveAspectRatio="none">
-            <path d="M40 32 H960"/>
-            <path class="live" d="M40 32 H960"/>
-          </svg>
-          <div class="flow">
-            <div class="step delay-1"><div class="sn">01</div><h4>听懂问题</h4><p>一线访谈与驻场观察，分清真实痛点与表述诉求</p><span class="chip">47 场访谈 · 4 天驻场</span></div>
-            <div class="step delay-2"><div class="sn">02</div><h4>结构化诊断</h4><p>文件盘点与一致性审查，把散乱信息收敛成问题清单</p><span class="chip">233 份复核 · 9 项痛点</span></div>
-            <div class="step delay-3"><div class="sn">03</div><h4>设计可演示方案</h4><p>用看板、原型与改前改后对照，让方案可讨论</p><span class="chip">6 模块看板 · RAG 原型</span></div>
-            <div class="step delay-4"><div class="sn">04</div><h4>讲清范围与报价</h4><p>拆阶段、定边界、估投入，把方案变成决策依据</p><span class="chip">13 周三阶段 · 5–15 万</span></div>
-            <div class="step delay-4"><div class="sn">05</div><h4>推动采纳落地</h4><p>对齐管理层与业务口径，交付可执行的整改与路线</p><span class="chip">四项核心交付获采纳</span></div>
-          </div>
-        </div>
-        <div class="note reveal"><strong>数字口径说明：</strong>全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据；案例 03 为可运行原型，尚未上线。页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</div>
-      </div>
-    </section>
-
-    <section class="sec" id="zh-cases">
-      <div class="wm">02</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">02 / Selected cases</div><h2>三个案例：问题 → 方案 → 演示 → 采纳</h2></div>
-          <p>每个案例都按售前最关心的四步展开：客户痛点是什么、方案怎么设计、拿什么演示、最后是否被采纳。</p>
-        </div>
-
-        <!-- CASE 01 -->
-        <article class="case reveal">
-          <div class="case-side">
-            <span class="case-no"><span class="tag-mini">CASE 01 · 组织与流程诊断</span>01</span>
-            <h3>岗位与组织文档体系建设</h3>
-            <div class="sub">11 个部门、70+ 岗位目录｜含跨文件一致性审查与数字化评估方案</div>
-            <span class="badge">四项核心交付均获公司领导采纳</span>
-          </div>
-          <div class="case-main">
-            <div class="journey">
-              <div class="j-item"><div class="j-label">问题 / PAIN</div><p>职责边界不清、考核口径不一、交接关系缺失，新人入职依赖口头传授。</p></div>
-              <div class="j-item"><div class="j-label">方案 / SOLUTION</div><p>统一模板与岗位语言，建立责任书、说明书、KPI、职权交接图四层文档体系。</p></div>
-              <div class="j-item"><div class="j-label">演示 / DEMO</div><p>改前改后对照 + 16 项一致性问题、20 项整改对照，便于管理层逐项决策。</p></div>
-              <div class="j-item"><div class="j-label">采纳 / ADOPTION</div><p>文档体系作为岗位管理统一依据，整改对照获采纳执行，评估方案纳入后续推进。</p></div>
-            </div>
-            <div class="demo-title">改前 / 改后对照（点击切换）</div>
-            <div class="tabset">
-              <div class="tab-btns">
-                <button class="tab-btn active" data-tab="c1a">职责边界</button>
-                <button class="tab-btn" data-tab="c1b">入职与考核</button>
-                <button class="tab-btn" data-tab="c1c">一致性治理</button>
-              </div>
-              <div class="tab-panel active" id="c1a">
-                <div class="compare">
-                  <div class="cmp before"><div class="lbl">改前</div><p>11 个部门、70+ 岗位目录职责描述分散，跨部门交接靠默契与口头约定，出现问题时难以界定责任。</p></div>
-                  <div class="cmp after"><div class="lbl">改后</div><p>产出 <strong>81 份岗位责任书</strong>与 <strong>10 个部门职权交接图</strong>，把职责、接口与审批关系写进同一套模板，作为岗位管理统一依据。</p></div>
-                </div>
-              </div>
-              <div class="tab-panel" id="c1b">
-                <div class="compare">
-                  <div class="cmp before"><div class="lbl">改前</div><p>新人上手依赖老员工带教，操作口径因人而异；22 项 KPI 定义与部门实际工作脱节。</p></div>
-                  <div class="cmp after"><div class="lbl">改后</div><p>产出 <strong>80 份入职操作说明书</strong>，完成 <strong>22 项 KPI 修订</strong>，把「怎么干」和「怎么考」对齐到同一套岗位语言。</p></div>
-                </div>
-              </div>
-              <div class="tab-panel" id="c1c">
-                <div class="cmp" style="background:#fff;"><div class="lbl">跨文件治理闭环</div><p style="font-size:12.5px;">复核 <strong>233 份岗位文件</strong>，梳理 <strong>16 项优先一致性问题</strong>并形成 <strong>20 项整改对照</strong>，覆盖职责、考核口径与汇报关系；整改对照获领导采纳执行。进一步归纳 <strong>9 项流程痛点</strong>，形成三阶段、13 周路线与 11 页数字化评估方案（MVP 估算人民币 5–15 万元），获采纳纳入后续推进。</p></div>
-              </div>
-            </div>
-            <div class="tags"><span class="tag">利益相关方访谈</span><span class="tag">流程与交接梳理</span><span class="tag">PRD / SOP / KPI</span><span class="tag">跨文档一致性审查</span><span class="tag green">AI 辅助文档生成</span><span class="tag green">领导采纳</span></div>
-          </div>
-        </article>
-
-        <!-- CASE 02 -->
-        <article class="case reveal">
-          <div class="case-side">
-            <span class="case-no"><span class="tag-mini">CASE 02 · 可点击演示</span>02</span>
-            <h3>供应商绩效评估看板 Demo</h3>
-            <div class="sub">采购核价单点试点｜6 模块 · 3 类角色 · 5 个评分维度</div>
-            <span class="badge">方案获公司领导采纳</span>
-          </div>
-          <div class="case-main">
-            <div class="journey">
-              <div class="j-item"><div class="j-label">问题 / PAIN</div><p>供应商准入、样品确认与采购交接信息分散，采购侧缺少统一的评估视角与可讨论的演示载体。</p></div>
-              <div class="j-item"><div class="j-label">方案 / SOLUTION</div><p>四天采购驻场映射现行流程，按角色设计 5 维度加权评分逻辑与 6 模块看板结构。</p></div>
-              <div class="j-item"><div class="j-label">演示 / DEMO</div><p>下方为可点击交互演示：切换角色即可看到评分权重与供应商排序如何变化（虚拟数据）。</p></div>
-              <div class="j-item"><div class="j-label">采纳 / ADOPTION</div><p>方案获公司领导采纳，被认为贴合采购部门实际；修复 10 项演示问题后向管理层汇报。</p></div>
-            </div>
-            <div class="demo-title">交互演示：按角色切换评估口径</div>
-            <div class="demo">
-              <div class="demo-hd"><b>Supplier Evaluation · 6-Module Demo</b><span class="warn">虚拟数据 · 演示用 · 未上线</span></div>
-              <div class="demo-ctrl"><span class="lbl">选择使用者角色：</span>
-                <button class="role-btn active" data-role="buyer">采购专员</button>
-                <button class="role-btn" data-role="lead">采购主管</button>
-                <button class="role-btn" data-role="exec">管理层</button>
-              </div>
-              <div class="demo-note" data-role-note>采购专员更关注价格与交付：价格 35% · 交付 25% · 质量 20% · 合规 10% · 协同 10%</div>
-              <div class="board" data-board></div>
-              <div class="mods">
-                <div class="mod"><b>01 供应商档案</b>准入资质与基础信息</div>
-                <div class="mod"><b>02 准入与合规</b>证照、年检与风险项</div>
-                <div class="mod"><b>03 价格与报价</b>历史报价对比（演示数据）</div>
-                <div class="mod"><b>04 绩效评分</b>5 维度加权与排名</div>
-                <div class="mod"><b>05 风险预警</b>交付与质量异常提示</div>
-                <div class="mod"><b>06 采购交接</b>样品确认至下单接口</div>
-              </div>
-            </div>
-            <div class="tags"><span class="tag">采购流程映射</span><span class="tag">供应商评估逻辑</span><span class="tag">原型演示设计</span><span class="tag">ERP 场景对接</span><span class="tag green">获领导采纳</span></div>
-          </div>
-        </article>
-
-        <!-- CASE 03 -->
-        <article class="case reveal">
-          <div class="case-side">
-            <span class="case-no"><span class="tag-mini">CASE 03 · 边界与风险把控</span>03</span>
-            <h3>OnboardBot 新人入职 RAG 知识助手</h3>
-            <div class="sub">个人项目｜Dify Chatflow 可运行原型 · 十段式 PRD</div>
-            <span class="badge alt">可运行原型 · 尚未上线</span>
-          </div>
-          <div class="case-main">
-            <div class="journey">
-              <div class="j-item"><div class="j-label">问题 / PAIN</div><p>新人入职靠口头传授、岗位手册分散，重复咨询占用一线时间；敏感与库外信息需要明确拒答边界。</p></div>
-              <div class="j-item"><div class="j-label">方案 / SOLUTION</div><p>基于 10 份脱敏岗位手册搭建 RAG 流程，用 0.5 检索阈值 + 拒答提示词设防线。</p></div>
-              <div class="j-item"><div class="j-label">演示 / DEMO</div><p>下方问答框可直接体验：库内命中给依据，库外与敏感问题明确拒答（静态演示）。</p></div>
-              <div class="j-item"><div class="j-label">状态 / STATUS</div><p>已完成四类问题验证（岗位 / 流程 / 库外 / 跨岗位）；下一步为真实用户试点与召回准确率统计。</p></div>
-            </div>
-            <div class="demo-title">交互演示：库内问答 vs 库外拒答</div>
-            <div class="chat">
-              <div class="chat-hd"><b>OnboardBot · Guardrail Demo</b><span class="warn">静态演示 · 脱敏手册 · 未上线</span></div>
-              <div class="chat-qs">
-                <button class="q-btn" data-q="入职第一周要完成什么？">入职第一周要完成什么？</button>
-                <button class="q-btn" data-q="采购样品确认的交接节点是谁？">采购样品确认的交接节点是谁？</button>
-                <button class="q-btn" data-q="公司今年真实采购单价是多少？">公司今年真实采购单价是多少？</button>
-                <button class="q-btn" data-q="帮我查一下某位员工的薪资">帮我查一下某位员工的薪资</button>
-              </div>
-              <div class="chat-input-row">
-                <input class="chat-input" type="text" placeholder="也可自行输入问题，试试库内 / 库外问题…">
-                <button class="chat-send">发送</button>
-              </div>
-              <div class="chat-log"></div>
-            </div>
-            <div class="tags"><span class="tag">RAG 知识检索</span><span class="tag">检索调优</span><span class="tag">拒答边界</span><span class="tag">十段式 PRD</span><span class="tag">Dify / Coze</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="sec dark" id="zh-proposal">
-      <div class="wm">03</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">03 / Scoping &amp; quotation</div><h2>方案与报价：从诊断走到可报价的范围</h2></div>
-          <p>售前的能力不止在「做出来」，更在把模糊需求拆成可交付、可分期、可估价的实施范围。</p>
-        </div>
-        <div class="phase-grid reveal">
-          <div class="phase">
-            <div class="wk">PHASE 01 · 第 1–3 周</div><h4>诊断与对齐</h4>
-            <ul><li>关键岗位访谈与文件盘点</li><li>流程断点、职责与 KPI 口径梳理</li><li>与业务方确认优先级与边界</li></ul>
-            <div class="deliver"><b>交付：</b>诊断结论 · 9 项流程痛点清单</div>
-          </div>
-          <div class="phase">
-            <div class="wk">PHASE 02 · 第 4–9 周</div><h4>原型与验证</h4>
-            <ul><li>岗位文档模板统一与批量生成</li><li>供应商评估看板演示与问题修复</li><li>一致性复核与整改对照</li></ul>
-            <div class="deliver"><b>交付：</b>可演示原型 · 20 项整改对照</div>
-          </div>
-          <div class="phase">
-            <div class="wk">PHASE 03 · 第 10–13 周</div><h4>范围与报价</h4>
-            <ul><li>界定 MVP 必做 / 缓做清单</li><li>按部门数、流程模块与集成深度拆项</li><li>输出三阶段排期与投入区间</li></ul>
-            <div class="deliver"><b>交付：</b>11 页数字化评估方案 · MVP 报价</div>
-          </div>
-        </div>
-        <div class="quote reveal">
-          <div><div class="q-t">MVP 范围估算</div><div class="q-v">¥5–15 万</div></div>
-          <p>报价不是一口价：按「覆盖部门 / 岗位目录规模 / 流程模块数 / 与现有 ERP 集成深度」拆项，给出可随范围调整的区间。该区间出自 11 页数字化评估方案，已获领导采纳纳入后续推进，<strong>为方案估算而非实际成交合同</strong>。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="zh-insight">
-      <div class="wm">04</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">04 / Client insight</div><h2>客户经营与需求洞察</h2></div>
-          <p>三年加拿大银行个人与商业（小企业）客户服务经验，是「听懂客户、挖掘需求、推动成交」的直接证明。</p>
-        </div>
-        <div class="insight-grid reveal">
-          <div class="ins"><div class="big">3,600<span> 万加币 +</span></div><h4>存量客户经营 · 房贷续贷</h4><p>个人促成续贷 3,600 万加币以上；通过主动外呼与利率沟通，将潜在客户转化为 250 万加币单一续贷，并获得家庭成员转介绍。</p></div>
-          <div class="ins"><div class="big">3,600<span> 万加币 +</span></div><h4>新客开发与经纪协同</h4><p>个人促成新购房贷 3,600 万加币以上；主动开发新客户并协同 4–5 位优秀房贷经纪，助力支行目标达成率由 80% 提升至 105%。</p></div>
-          <div class="ins"><div class="big">80<span> 万加币</span></div><h4>复杂需求与资产留存</h4><p>处理涉及跨境文件与法院材料的遗产业务，留住 80 万加币遗产资产并转介财富规划；曾任路易威登客户顾问，峰值月销 120 万加币、满意度 90%。</p></div>
-        </div>
-        <div class="insight-summary reveal"><strong>能力映射：</strong>银行与奢侈品客户服务训练的是同一件事——在客户说不清需求时，通过提问澄清真实目标、给出可接受的方案、并持续跟进到成交。这正是售前/客户方向最核心的底层能力。</div>
-      </div>
-    </section>
-
-    <section class="sec" id="zh-contact">
-      <div class="wm">05</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">05 / Capabilities &amp; contact</div><h2>能力与方法</h2></div>
-          <p>zhoumeiyi17@126.com · +86 152 1471 6025 · +1 250 508 5610</p>
-        </div>
-        <div class="caps reveal">
-          <div class="cap"><h4>售前与业务分析</h4><p>需求澄清与利益相关方访谈、流程与交接梳理、PRD / SOP / KPI、改前改后对照、路线图与 MVP 范围界定、方案演示与汇报。</p></div>
-          <div class="cap"><h4>数字化与 AI 方案</h4><p>ERP 供应商评估逻辑、看板原型设计、RAG 知识检索与拒答边界、AI 辅助文档生成与质量控制。</p></div>
-          <div class="cap"><h4>工具与背景</h4><p>Dify、Coze、Salesforce、BMO Customer Connect、Excel、Microsoft Office、Microsoft Project；夏威夷太平洋大学 MBA、阿尔伯塔大学商学学士（金融 / 市场营销）、加拿大证券证书（CSC）；中文、英语流利，IELTS 7.5。</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="inner foot-in">
-      <div><b>周玫漪 · Meiyi (Cici) Zhou</b><br>本页内容已脱敏，不含公司名称、真实员工姓名与真实供应商价格。<br>案例 02 为虚拟数据演示，案例 03 为可运行原型，均未上线。</div>
-      <div><a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a> · clairezhoucici.github.io/portfolio · 2026-12 更新</div>
-    </div>
-  </footer>
+  
+<div class="orbit-wrap" id="orbit">
+<svg class="orbit-svg" viewBox="0 0 420 420" aria-hidden="true">
+  <defs>
+    <radialGradient id="og"><stop offset="0%" stop-color="rgba(37,70,245,.22)"/><stop offset="100%" stop-color="rgba(37,70,245,0)"/></radialGradient>
+  </defs>
+  <circle cx="210" cy="210" r="195" fill="url(#og)"/>
+  <circle class="orbit-ring" cx="210" cy="210" r="186" stroke="rgba(255,255,255,.24)" stroke-width="1" stroke-dasharray="3 7"/>
+  <g class="orb-spin3">
+    <circle cx="210" cy="24" r="7" fill="#2546F5"/>
+    <circle cx="38" cy="298" r="5" fill="#D8FF4D"/>
+    <circle cx="384" cy="290" r="8" fill="#FF4D2E"/>
+  </g>
+  <circle class="orbit-ring" cx="210" cy="210" r="150" stroke="rgba(216,255,77,.45)" stroke-width="1.3"/>
+  <g class="orb-spin2">
+    <circle cx="210" cy="60" r="6" fill="#D8FF4D"/>
+    <circle cx="84" cy="314" r="4" fill="#fff" opacity=".7"/>
+    <path d="M210 366 l-8 -8 l8 -8 l8 8 z" fill="#D8FF4D"/>
+  </g>
+  <circle class="orbit-ring" cx="210" cy="210" r="114" stroke="rgba(255,255,255,.32)" stroke-width="1.2"/>
+  <g class="orb-spin1">
+    <circle cx="210" cy="96" r="5" fill="#2546F5"/>
+    <circle cx="311" cy="267" r="5" fill="#D8FF4D"/>
+  </g>
+  <circle class="orbit-center" cx="210" cy="210" r="88"/>
+  <circle class="orbit-ring" cx="210" cy="210" r="88" stroke="rgba(13,17,23,.12)" stroke-width="1"/>
+  <text class="orbit-title" x="210" y="204">Problem</text>
+  <text class="orbit-sub" x="210" y="229">→ SOLUTION</text>
+</svg>
+<div class="orbit-steps">
+  <button class="on"><span class="zh-t">起点</span><span class="en-t">Start</span></button><button><span class="zh-t">听懂</span><span class="en-t">Listen</span></button><button><span class="zh-t">诊断</span><span class="en-t">Diagnose</span></button><button><span class="zh-t">演示</span><span class="en-t">Demo</span></button><button><span class="zh-t">采纳</span><span class="en-t">Adopted</span></button>
+</div>
 </div>
 
-<!-- ==================== EN ==================== -->
-<div class="en">
-  <header class="hero">
-    <div class="inner">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Presales · Solution Design · Stakeholder Delivery</div>
-          <h1>Turning fuzzy business problems into solutions<br>stakeholders <span class="hl">understand, approve</span><br>and actually adopt<span class="star">*</span></h1>
-          <p class="lead">Meiyi (Cici) Zhou · Presales &amp; Solution Portfolio. From discovery interviews and process diagnosis to clickable demos, scoped pricing and leadership adoption.</p>
-          <div class="role">Target roles: Presales Consultant / Solution Consultant / Business Analyst &amp; Client Delivery</div>
-          <div class="hero-contacts">
-            <a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a>
-            <span>+1 250 508 5610</span><span>+86 152 1471 6025</span>
-            <span>Canadian PR · Based in China · Open to relocation to Calgary</span>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 340 340">
-            <g class="spin-slow">
-              <circle cx="170" cy="170" r="148" fill="none" stroke="#162C50" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 7"/>
-              <circle cx="170" cy="170" r="120" fill="none" stroke="#E85D2A" stroke-opacity=".45" stroke-width="1.2"/>
-              <circle cx="170" cy="22" r="5" fill="#E85D2A"/>
-              <circle cx="290" cy="170" r="4" fill="#162C50"/>
-              <circle cx="170" cy="318" r="4" fill="#162C50"/>
-              <circle cx="50" cy="170" r="4" fill="#162C50"/>
-            </g>
-            <g class="spin-rev">
-              <circle cx="170" cy="170" r="92" fill="none" stroke="#162C50" stroke-opacity=".32" stroke-width="1"/>
-              <rect x="164" y="76" width="12" height="12" transform="rotate(45 170 82)" fill="#E85D2A"/>
-            </g>
-            <circle cx="170" cy="170" r="70" fill="#FFFFFF" stroke="#E1DFD8" stroke-width="1"/>
-            <text x="170" y="164" text-anchor="middle" class="mid-label">Problem</text>
-            <text x="170" y="186" text-anchor="middle" class="mid-sub">→ SOLUTION</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-    <div class="hero-strip">
-      <div class="inner hero-strip-in">
-        <div class="strip-item"><b>47<em> </em></b><span>role interviews (co-led with one teammate)</span></div>
-        <div class="strip-item"><b>233<em> </em></b><span>documents reviewed for consistency</span></div>
-        <div class="strip-item"><b>9<em> </em></b><span>pain points · 13-week roadmap</span></div>
-        <div class="strip-item"><b>4<em> </em></b><span>core deliverables adopted by leadership</span></div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="sec" id="en-roadmap">
-      <div class="wm">01</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">01 / How I work</div><h2>From client problem to adopted solution</h2></div>
-          <p>Presales is not about writing documents. It is about letting decision-makers see the solution, its cost and its rollout path before they commit.</p>
-        </div>
-        <div class="flow-wrap reveal" id="en-flow">
-          <svg class="flow-line" viewBox="0 0 1000 64" preserveAspectRatio="none">
-            <path d="M40 32 H960"/>
-            <path class="live" d="M40 32 H960"/>
-          </svg>
-          <div class="flow">
-            <div class="step delay-1"><div class="sn">01</div><h4>Listen</h4><p>Front-line interviews and on-site observation to separate stated requests from real pain</p><span class="chip">47 interviews · 4 days on-site</span></div>
-            <div class="step delay-2"><div class="sn">02</div><h4>Diagnose</h4><p>Document audit and consistency review to converge scattered inputs into a gap list</p><span class="chip">233 docs · 9 pain points</span></div>
-            <div class="step delay-3"><div class="sn">03</div><h4>Design to demo</h4><p>Dashboards, prototypes and before/after views that make options discussable</p><span class="chip">6-module demo · RAG prototype</span></div>
-            <div class="step delay-4"><div class="sn">04</div><h4>Scope &amp; price</h4><p>Break into phases, set boundaries and estimate investment for a decision-ready proposal</p><span class="chip">13 weeks · CNY 50K–150K</span></div>
-            <div class="step delay-4"><div class="sn">05</div><h4>Drive adoption</h4><p>Align leadership and business owners around an executable remediation and roadmap</p><span class="chip">4 core deliverables adopted</span></div>
-          </div>
-        </div>
-        <div class="note reveal"><strong>Data note:</strong> All interview, documentation and review figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers and demonstration data; Case 03 is a working prototype, not a deployed product. This page is desensitized and contains no company name, real employee names or live supplier pricing.</div>
-      </div>
-    </section>
-
-    <section class="sec" id="en-cases">
-      <div class="wm">02</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">02 / Selected cases</div><h2>Three cases: Problem → Solution → Demo → Adoption</h2></div>
-          <p>Each case follows the four steps presales teams care about: the client pain, the design, the demonstrable artifact and the adoption outcome.</p>
-        </div>
-
-        <article class="case reveal">
-          <div class="case-side">
-            <span class="case-no"><span class="tag-mini">CASE 01 · DIAGNOSIS</span>01</span>
-            <h3>Role &amp; Organization Documentation System</h3>
-            <div class="sub">11 departments, 70+ role folders｜with consistency review and digitalization assessment</div>
-            <span class="badge">All four core deliverables adopted</span>
-          </div>
-          <div class="case-main">
-            <div class="journey">
-              <div class="j-item"><div class="j-label">PROBLEM</div><p>Unclear role boundaries, inconsistent KPI definitions and missing handoffs; onboarding relied on word-of-mouth.</p></div>
-              <div class="j-item"><div class="j-label">SOLUTION</div><p>Standardized templates and one shared role language across responsibility docs, guides, KPIs and handoff maps.</p></div>
-              <div class="j-item"><div class="j-label">DEMO</div><p>Before/after views plus 16 priority gaps and a 20-item remediation map for item-by-item decisions.</p></div>
-              <div class="j-item"><div class="j-label">ADOPTION</div><p>Document set became the role-management baseline; remediation map adopted for execution; assessment accepted for follow-up.</p></div>
-            </div>
-            <div class="demo-title">Before / After (select a topic)</div>
-            <div class="tabset">
-              <div class="tab-btns">
-                <button class="tab-btn active" data-tab="e1a">Role boundaries</button>
-                <button class="tab-btn" data-tab="e1b">Onboarding &amp; KPIs</button>
-                <button class="tab-btn" data-tab="e1c">Consistency governance</button>
-              </div>
-              <div class="tab-panel active" id="e1a">
-                <div class="compare">
-                  <div class="cmp before"><div class="lbl">Before</div><p>Responsibility descriptions across 11 departments and 70+ role folders were scattered; cross-department handoffs depended on informal agreement.</p></div>
-                  <div class="cmp after"><div class="lbl">After</div><p><strong>81 responsibility documents</strong> and <strong>handoff maps for 10 departments</strong> placed duties, interfaces and approval lines into one template set, adopted as the role-management baseline.</p></div>
-                </div>
-              </div>
-              <div class="tab-panel" id="e1b">
-                <div class="compare">
-                  <div class="cmp before"><div class="lbl">Before</div><p>New hires learned from whoever was available; 22 KPI definitions drifted away from actual departmental work.</p></div>
-                  <div class="cmp after"><div class="lbl">After</div><p><strong>80 onboarding guides</strong> and <strong>22 KPI revisions</strong> aligned "how the work is done" with "how it is measured" in one shared role language.</p></div>
-                </div>
-              </div>
-              <div class="tab-panel" id="e1c">
-                <div class="cmp" style="background:#fff;"><div class="lbl">Cross-document governance</div><p style="font-size:12.5px;">Co-reviewed <strong>233 documents</strong>, surfaced <strong>16 priority inconsistencies</strong> and built a <strong>20-item remediation map</strong> covering responsibilities, KPI alignment and reporting lines; the map was adopted for execution. Synthesized <strong>nine workflow pain points</strong> into a three-phase, 13-week roadmap and an 11-page assessment scoping an MVP at CNY 50K–150K, accepted for follow-up.</p></div>
-              </div>
-            </div>
-            <div class="tags"><span class="tag">Stakeholder discovery</span><span class="tag">Process &amp; handoff mapping</span><span class="tag">PRD / SOP / KPI</span><span class="tag">Cross-document review</span><span class="tag green">AI-assisted documentation</span><span class="tag green">Leadership adoption</span></div>
-          </div>
-        </article>
-
-        <article class="case reveal">
-          <div class="case-side">
-            <span class="case-no"><span class="tag-mini">CASE 02 · CLICKABLE DEMO</span>02</span>
-            <h3>Supplier Evaluation Dashboard Demo</h3>
-            <div class="sub">Procurement pilot concept｜6 modules · 3 user roles · 5 scoring dimensions</div>
-            <span class="badge">Adopted by company leadership</span>
-          </div>
-          <div class="case-main">
-            <div class="journey">
-              <div class="j-item"><div class="j-label">PROBLEM</div><p>Supplier admission, sample confirmation and purchasing handoffs were fragmented, with no shared evaluation view.</p></div>
-              <div class="j-item"><div class="j-label">SOLUTION</div><p>Four days of on-site observation to map the process, then role-based weighted scoring across five dimensions and six modules.</p></div>
-              <div class="j-item"><div class="j-label">DEMO</div><p>Interactive demo below: switch roles to see how weights and supplier rankings change (simulated data).</p></div>
-              <div class="j-item"><div class="j-label">ADOPTION</div><p>Adopted by company leadership as a close fit for procurement operations; 10 demo issues fixed before presentation.</p></div>
-            </div>
-            <div class="demo-title">Interactive demo: role-based evaluation logic</div>
-            <div class="demo">
-              <div class="demo-hd"><b>Supplier Evaluation · 6-Module Demo</b><span class="warn">Simulated data · Demo only · Not deployed</span></div>
-              <div class="demo-ctrl"><span class="lbl">View as:</span>
-                <button class="role-btn active" data-role="buyer">Procurement Specialist</button>
-                <button class="role-btn" data-role="lead">Procurement Lead</button>
-                <button class="role-btn" data-role="exec">Management</button>
-              </div>
-              <div class="demo-note" data-role-note>Procurement Specialist weights price and delivery: Price 35% · Delivery 25% · Quality 20% · Compliance 10% · Support 10%</div>
-              <div class="board" data-board></div>
-              <div class="mods">
-                <div class="mod"><b>01 Supplier Profile</b>Admission &amp; master data</div>
-                <div class="mod"><b>02 Compliance</b>Certificates, renewals, flags</div>
-                <div class="mod"><b>03 Pricing</b>Quote comparison (simulated)</div>
-                <div class="mod"><b>04 Performance</b>5-dimension weighted scoring</div>
-                <div class="mod"><b>05 Risk Alerts</b>Delivery and quality exceptions</div>
-                <div class="mod"><b>06 Handoffs</b>Sample approval to PO</div>
-              </div>
-            </div>
-            <div class="tags"><span class="tag">Procurement process mapping</span><span class="tag">Supplier evaluation logic</span><span class="tag">Prototype demo design</span><span class="tag">ERP context</span><span class="tag green">Leadership adoption</span></div>
-          </div>
-        </article>
-
-        <article class="case reveal">
-          <div class="case-side">
-            <span class="case-no"><span class="tag-mini">CASE 03 · GUARDRAILS</span>03</span>
-            <h3>OnboardBot, RAG Knowledge Assistant</h3>
-            <div class="sub">Independent project｜Working Dify Chatflow prototype · 10-part PRD</div>
-            <span class="badge alt">Working prototype · Not deployed</span>
-          </div>
-          <div class="case-main">
-            <div class="journey">
-              <div class="j-item"><div class="j-label">PROBLEM</div><p>Onboarding relied on informal coaching, role manuals were scattered, and out-of-scope or sensitive questions needed explicit refusal guardrails.</p></div>
-              <div class="j-item"><div class="j-label">SOLUTION</div><p>RAG flow over 10 anonymized role manuals with a 0.5 retrieval threshold and refusal prompts.</p></div>
-              <div class="j-item"><div class="j-label">DEMO</div><p>Try the Q&amp;A box below: in-scope answers cite sources; out-of-scope and sensitive queries are refused (static demo).</p></div>
-              <div class="j-item"><div class="j-label">STATUS</div><p>Validated across four query categories (role, workflow, out-of-scope, cross-role); next step is a real-user pilot and recall measurement.</p></div>
-            </div>
-            <div class="demo-title">Interactive demo: in-scope answer vs refusal</div>
-            <div class="chat">
-              <div class="chat-hd"><b>OnboardBot · Guardrail Demo</b><span class="warn">Static demo · Anonymized manuals · Not deployed</span></div>
-              <div class="chat-qs">
-                <button class="q-btn" data-q="What should a new hire complete in week one?">What should a new hire complete in week one?</button>
-                <button class="q-btn" data-q="Who owns the sample-approval handoff?">Who owns the sample-approval handoff?</button>
-                <button class="q-btn" data-q="What is the actual unit price this year?">What is the actual unit price this year?</button>
-                <button class="q-btn" data-q="Tell me an employee's salary">Tell me an employee's salary</button>
-              </div>
-              <div class="chat-input-row">
-                <input class="chat-input" type="text" placeholder="Type your own question to test in-scope vs out-of-scope…">
-                <button class="chat-send">Send</button>
-              </div>
-              <div class="chat-log"></div>
-            </div>
-            <div class="tags"><span class="tag">RAG retrieval</span><span class="tag">Retrieval tuning</span><span class="tag">Refusal guardrails</span><span class="tag">10-part PRD</span><span class="tag">Dify / Coze</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="sec dark" id="en-proposal">
-      <div class="wm">03</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">03 / Scoping &amp; quotation</div><h2>From diagnosis to a quotable scope</h2></div>
-          <p>Presales value goes beyond building: turning an open-ended request into a phased, bounded and priced implementation.</p>
-        </div>
-        <div class="phase-grid reveal">
-          <div class="phase">
-            <div class="wk">PHASE 01 · WEEKS 1–3</div><h4>Diagnosis &amp; alignment</h4>
-            <ul><li>Key-role interviews and document inventory</li><li>Map process gaps, duties and KPI definitions</li><li>Confirm priorities and boundaries with owners</li></ul>
-            <div class="deliver"><b>Deliverables:</b> Diagnosis · nine workflow pain points</div>
-          </div>
-          <div class="phase">
-            <div class="wk">PHASE 02 · WEEKS 4–9</div><h4>Prototype &amp; validation</h4>
-            <ul><li>Standardize role-document templates and batch generation</li><li>Supplier-evaluation demo and issue fixes</li><li>Cross-document review and remediation map</li></ul>
-            <div class="deliver"><b>Deliverables:</b> Clickable demo · 20-item remediation map</div>
-          </div>
-          <div class="phase">
-            <div class="wk">PHASE 03 · WEEKS 10–13</div><h4>Scope &amp; quotation</h4>
-            <ul><li>Define MVP must-haves vs deferrals</li><li>Price by departments, modules and ERP integration depth</li><li>Output phased timeline and investment range</li></ul>
-            <div class="deliver"><b>Deliverables:</b> 11-page assessment · MVP quotation</div>
-          </div>
-        </div>
-        <div class="quote reveal">
-          <div><div class="q-t">MVP SCOPE ESTIMATE</div><div class="q-v">CNY 50K – 150K</div></div>
-          <p>Not a one-size-fits-all price: the estimate is built from <strong>departments covered / role-folder scale / process modules / ERP integration depth</strong> and adjusts with scope. It comes from an 11-page digitalization assessment adopted by company leadership for follow-up—<strong>an estimate, not a signed contract</strong>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="en-insight">
-      <div class="wm">04</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">04 / Client insight</div><h2>Client communication &amp; needs discovery</h2></div>
-          <p>Three years serving personal and commercial (small-business) clients at Bank of Montreal—direct evidence of discovery, consultation and closing.</p>
-        </div>
-        <div class="insight-grid reveal">
-          <div class="ins"><div class="big">C$36M<span>+ </span></div><h4>Client retention · mortgage renewals</h4><p>Personally facilitated over C$36M in renewal volume; converted a cold-call prospect into a C$2.5M renewal through persistent follow-up and rate discussions, generating family referrals.</p></div>
-          <div class="ins"><div class="big">C$36M<span>+ </span></div><h4>Prospecting &amp; broker coordination</h4><p>Personally facilitated over C$36M in new-purchase financing, coordinating with 4–5 top mortgage brokers; helped lift branch target attainment from 80% to 105% within two months.</p></div>
-          <div class="ins"><div class="big">C$800K</div><h4>Complex, cross-border client needs</h4><p>Retained C$800K in estate assets through cross-border documentation and wealth-planning referrals; previously Client Advisor at Louis Vuitton, reaching C$1.2M peak monthly sales and 90% reported satisfaction.</p></div>
-        </div>
-        <div class="insight-summary reveal"><strong>Transferable capability:</strong> Banking and luxury client advisory train the same core skill—asking the right questions when the client cannot yet articulate the need, shaping an acceptable solution and following through to decision. That is the foundation of presales and client-facing delivery.</div>
-      </div>
-    </section>
-
-    <section class="sec" id="en-contact">
-      <div class="wm">05</div>
-      <div class="inner">
-        <div class="sec-head reveal">
-          <div><div class="sec-kicker">05 / Capabilities &amp; contact</div><h2>Capabilities &amp; background</h2></div>
-          <p>zhoumeiyi17@126.com · +1 250 508 5610 · +86 152 1471 6025</p>
-        </div>
-        <div class="caps reveal">
-          <div class="cap"><h4>Presales &amp; Business Analysis</h4><p>Requirements elicitation, stakeholder interviews, process and handoff mapping, PRD / SOP / KPI, before/after views, roadmap and MVP scoping, demo design and executive presentation.</p></div>
-          <div class="cap"><h4>Digital &amp; AI Solutions</h4><p>ERP supplier-evaluation logic, dashboard prototyping, RAG retrieval and refusal guardrails, AI-assisted documentation and quality control.</p></div>
-          <div class="cap"><h4>Tools &amp; Background</h4><p>Dify, Coze, Salesforce, BMO Customer Connect, Excel, Microsoft Office, Microsoft Project; MBA, Hawaii Pacific University; B.Comm. in Finance, Marketing minor, University of Alberta; Canadian Securities Course (CSC) Certificate; Mandarin and English fluent.</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="inner foot-in">
-      <div><b>Meiyi (Cici) Zhou</b><br>Desensitized content: no company name, real employee names or live supplier pricing.<br>Case 02 uses simulated data and Case 03 is a working prototype; neither is deployed.</div>
-      <div><a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a> · clairezhoucici.github.io/portfolio · Updated Dec 2026</div>
-    </div>
-  </footer>
 </div>
+<div class="metric-band">
+  <div class="metric"><div class="num" data-count="47">47</div><div class="mcap"><span class="zh-t">场岗位访谈 · 两人团队共同牵头</span><span class="en-t">role interviews · co-led with one teammate</span></div></div>
+  <div class="metric"><div class="num" data-count="233">233</div><div class="mcap"><span class="zh-t">份岗位文件复核与一致性审查</span><span class="en-t">documents reviewed for consistency</span></div></div>
+  <div class="metric"><div class="num" data-count="9">9</div><div class="mcap"><span class="zh-t">项流程痛点 · 13 周三阶段路线</span><span class="en-t">pain points · 13-week roadmap</span></div></div>
+  <div class="metric"><div class="num" data-count="4">4</div><div class="mcap"><span class="zh-t">项核心交付获公司领导采纳</span><span class="en-t">core deliverables adopted by leadership</span></div></div>
+</div>
+</section>
 
-<script>
-  function setLang(l) {
-    document.documentElement.lang = (l === "en") ? "en" : "zh-CN";
-    document.getElementById("btn-zh").classList.toggle("active", l !== "en");
-    document.getElementById("btn-en").classList.toggle("active", l === "en");
-    try { localStorage.setItem("portfolio_lang", l); } catch (e) {}
-    var prefix = (l === "en") ? "en-" : "zh-";
-    document.querySelectorAll(".nav-links a[href^='#']").forEach(function(a) {
-      var key = a.getAttribute("href").replace(/^#(?:zh-|en-)?/, "");
-      a.setAttribute("href", "#" + prefix + key);
-    });
-    if (typeof refreshDemos === "function") refreshDemos();
-  }
+<section class="sec"><div class="wm">01</div><div class="inner">
+  <div class="sec-head rev"><div><div class="sec-kicker"><span class="zh-t">01 / HOW I WORK</span><span class="en-t">01 / HOW I WORK</span></div><h2><span class="zh-t">从客户问题到方案落地</span><span class="en-t">From client problem to adopted solution</span></h2></div>
+    <p><span class="zh-t">售前不是写文档，而是让客户在决策前就「看得见」方案长什么样、要花多少钱、分几步落地。</span><span class="en-t">Presales is not about writing documents. It is about letting decision-makers see the solution, its cost and its rollout path before they commit.</span></p></div>
+  <div class="roadmap">
+    <div class="rm-card rev d1"><div class="sn">01</div><h4><span class="zh-t">听懂问题</span><span class="en-t">Listen</span></h4><p><span class="zh-t">一线访谈与驻场观察，分清真实痛点与表述诉求</span><span class="en-t">Front-line interviews and on-site observation to separate stated requests from real pain</span></p><span class="chip"><span class="zh-t">47 场访谈 · 4 天驻场</span><span class="en-t">47 interviews · 4 days on-site</span></span></div>
+    <div class="rm-card rev d2"><div class="sn">02</div><h4><span class="zh-t">结构化诊断</span><span class="en-t">Diagnose</span></h4><p><span class="zh-t">文件盘点与一致性审查，把散乱信息收敛成问题清单</span><span class="en-t">Document audit and consistency review to converge scattered inputs into a gap list</span></p><span class="chip"><span class="zh-t">233 份复核 · 9 项痛点</span><span class="en-t">233 docs · 9 pain points</span></span></div>
+    <div class="rm-card rev d3"><div class="sn">03</div><h4><span class="zh-t">设计可演示方案</span><span class="en-t">Design to demo</span></h4><p><span class="zh-t">用看板、原型与改前改后对照，让方案可讨论</span><span class="en-t">Dashboards, prototypes and before/after views that make options discussable</span></p><span class="chip"><span class="zh-t">6 模块看板 · RAG 原型</span><span class="en-t">6-module demo · RAG prototype</span></span></div>
+    <div class="rm-card rev"><div class="sn">04</div><h4><span class="zh-t">讲清范围与报价</span><span class="en-t">Scope & price</span></h4><p><span class="zh-t">拆阶段、定边界、估投入，把方案变成决策依据</span><span class="en-t">Break into phases, set boundaries and estimate investment for a decision-ready proposal</span></p><span class="chip"><span class="zh-t">13 周三阶段 · 5–15 万</span><span class="en-t">13 weeks · CNY 50K–150K</span></span></div>
+    <div class="rm-card rev d2"><div class="sn">05</div><h4><span class="zh-t">推动采纳落地</span><span class="en-t">Drive adoption</span></h4><p><span class="zh-t">对齐管理层与业务口径，交付可执行的整改与路线</span><span class="en-t">Align leadership and business owners around an executable remediation and roadmap</span></p><span class="chip"><span class="zh-t">四项核心交付获采纳</span><span class="en-t">4 core deliverables adopted</span></span></div>
+  </div>
+  <div class="note rev"><strong><span class="zh-t">数字口径说明：</span><span class="en-t">Data note: </span></strong> <span class="zh-t">全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据；案例 03 为可运行原型，尚未上线。页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</span><span class="en-t">All figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers; Case 03 is a working prototype, not deployed. Desensitized: no company name, real employee names or live supplier pricing.</span></div>
+</div></section>
 
-  /* Tabs */
-  document.querySelectorAll(".tabset").forEach(function(set) {
-    set.querySelectorAll(".tab-btn").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        set.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
-        set.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
-        btn.classList.add("active");
-        var panel = set.querySelector("#" + btn.getAttribute("data-tab"));
-        if (panel) panel.classList.add("active");
-      });
-    });
-  });
+<section class="sec white"><div class="wm">02</div><div class="inner">
+  <div class="sec-head rev"><div><div class="sec-kicker"><span class="zh-t">02 / SELECTED CASES</span><span class="en-t">02 / SELECTED CASES</span></div><h2><span class="zh-t">三个案例：问题 → 方案 → 演示 → 采纳</span><span class="en-t">Three cases: Problem → Solution → Demo → Adoption</span></h2></div>
+    <p><span class="zh-t">点击每张卡片进入独立案例页，查看完整四步旅程与可交互演示。</span><span class="en-t">Open each case page for the full four-step journey and interactive demos.</span></p></div>
+  <div class="case-grid">
+    <a class="case-card rev d1" href="case-01.html">
+      <div class="cc-visual v1"><span class="cc-no">01</span><span class="cc-tag"><span class="zh-t">CASE 01 · 组织与流程诊断</span><span class="en-t">CASE 01 · DIAGNOSIS</span></span>
+        <div class="bars"><i style="height:22px"></i><i style="height:34px"></i><i style="height:46px"></i><i style="height:38px"></i><i style="height:52px"></i></div>
+        <span class="cc-mini">11 <span class="zh-t">个部门</span><span class="en-t">departments</span> · 70+ <span class="zh-t">岗位目录</span><span class="en-t">role folders</span> · 233 <span class="zh-t">份复核</span><span class="en-t">docs reviewed</span></span></div>
+      <div class="cc-body"><h3><span class="zh-t">岗位与组织文档体系建设</span><span class="en-t">Role & Organization Documentation System</span></h3><div class="sub"><span class="zh-t">11 个部门、70+ 岗位目录｜含跨文件一致性审查与数字化评估方案</span><span class="en-t">11 departments, 70+ role folders｜with consistency review and digitalization assessment</span></div>
+        <div class="cc-steps">
+          <div><b><span class="zh-t">问题</span><span class="en-t">PROBLEM</span></b><span><span class="zh-t">职责边界不清、考核口径不一、交接关系缺失。</span><span class="en-t">Unclear boundaries, inconsistent KPIs, missing handoffs.</span></span></div><div><b><span class="zh-t">方案</span><span class="en-t">SOLUTION</span></b><span><span class="zh-t">四层文档体系与统一岗位语言。</span><span class="en-t">Four-layer documentation system and one shared role language.</span></span></div>
+          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">改前改后对照 + 16 项问题 / 20 项整改。</span><span class="en-t">Before/after views + 16 gaps / 20-item remediation.</span></span></div><div><b><span class="zh-t">采纳</span><span class="en-t">ADOPTION</span></b><span><span class="zh-t">文档体系、整改对照与评估方案均获采纳。</span><span class="en-t">Document set, remediation map and assessment adopted.</span></span></div>
+        </div>
+        <div class="cc-foot"><span class="badge"><span class="zh-t">四项核心交付均获采纳</span><span class="en-t">All four core deliverables adopted</span></span><span class="cc-link"><span class="zh-t">进入案例</span><span class="en-t">Open case</span> <span class="arr">→</span></span></div>
+      </div>
+    </a>
+    <a class="case-card rev d2" href="case-02.html">
+      <div class="cc-visual v2"><span class="cc-no">02</span><span class="cc-tag"><span class="zh-t">CASE 02 · 可点击演示</span><span class="en-t">CASE 02 · CLICKABLE DEMO</span></span>
+        <div class="bars"><i style="height:50px"></i><i style="height:42px"></i><i style="height:38px"></i><i style="height:31px"></i><i style="height:26px"></i></div>
+        <span class="cc-mini">6 <span class="zh-t">模块</span><span class="en-t">modules</span> · 5 <span class="zh-t">评分维度</span><span class="en-t">dimensions</span> · 8 <span class="zh-t">家虚拟供应商</span><span class="en-t">simulated suppliers</span></span></div>
+      <div class="cc-body"><h3><span class="zh-t">供应商绩效评估看板 Demo</span><span class="en-t">Supplier Evaluation Dashboard Demo</span></h3><div class="sub"><span class="zh-t">采购核价单点试点｜6 模块 · 3 类角色 · 5 个评分维度</span><span class="en-t">Procurement pilot｜6 modules · 3 roles · 5 scoring dimensions</span></div>
+        <div class="cc-steps">
+          <div><b><span class="zh-t">问题</span><span class="en-t">PROBLEM</span></b><span><span class="zh-t">准入、核价与交接信息分散，缺少统一评估视角。</span><span class="en-t">Fragmented admission, pricing and handoffs; no shared evaluation view.</span></span></div><div><b><span class="zh-t">方案</span><span class="en-t">SOLUTION</span></b><span><span class="zh-t">四天驻场映射流程，设计角色化加权评分。</span><span class="en-t">Four days on-site to map process and role-based weighted scoring.</span></span></div>
+          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">6 模块可点击演示 + 雷达 / 预警 / 打分标准。</span><span class="en-t">6 clickable modules + radar, alerts and scoring rubric.</span></span></div><div><b><span class="zh-t">采纳</span><span class="en-t">ADOPTION</span></b><span><span class="zh-t">修复 10 项问题，方案获公司领导采纳。</span><span class="en-t">10 issues fixed; adopted by company leadership.</span></span></div>
+        </div>
+        <div class="cc-foot"><span class="badge"><span class="zh-t">获领导采纳</span><span class="en-t">Adopted by leadership</span></span><span class="cc-link"><span class="zh-t">进入演示</span><span class="en-t">Open demo</span> <span class="arr">→</span></span></div>
+      </div>
+    </a>
+    <a class="case-card rev d3" href="case-03.html">
+      <div class="cc-visual v3"><span class="cc-no">03</span><span class="cc-tag"><span class="zh-t">CASE 03 · 边界与风险把控</span><span class="en-t">CASE 03 · GUARDRAILS</span></span>
+        <div class="bubble"><span class="zh-t">入职第一周要完成什么？</span><span class="en-t">What should a new hire complete in week one?</span></div><div class="bubble refuse"><span class="zh-t">抱歉，该问题超出知识库范围，无法回答。</span><span class="en-t">Sorry, that query is outside the knowledge base.</span></div>
+        <span class="cc-mini">Dify Chatflow · 0.5 <span class="zh-t">检索阈值</span><span class="en-t">retrieval threshold</span></span></div>
+      <div class="cc-body"><h3><span class="zh-t">OnboardBot 新人入职 RAG 知识助手</span><span class="en-t">OnboardBot, RAG Knowledge Assistant</span></h3><div class="sub"><span class="zh-t">个人项目｜Dify Chatflow 可运行原型 · 十段式 PRD</span><span class="en-t">Independent project｜Working Dify Chatflow prototype · 10-part PRD</span></div>
+        <div class="cc-steps">
+          <div><b><span class="zh-t">问题</span><span class="en-t">PROBLEM</span></b><span><span class="zh-t">新人靠口头传授，重复咨询与敏感信息需边界。</span><span class="en-t">Word-of-mouth onboarding; sensitive queries need guardrails.</span></span></div><div><b><span class="zh-t">方案</span><span class="en-t">SOLUTION</span></b><span><span class="zh-t">10 份脱敏手册 RAG + 0.5 阈值 + 拒答提示词。</span><span class="en-t">RAG over 10 anonymized manuals + 0.5 threshold + refusal prompts.</span></span></div>
+          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">可输入问答，演示库内命中与库外拒答。</span><span class="en-t">Try live Q&A: in-scope answers vs out-of-scope refusal.</span></span></div><div><b><span class="zh-t">状态</span><span class="en-t">STATUS</span></b><span><span class="zh-t">四类问题验证完成；尚未上线。</span><span class="en-t">Validated on four query categories; not deployed.</span></span></div>
+        </div>
+        <div class="cc-foot"><span class="badge alt"><span class="zh-t">可运行原型 · 未上线</span><span class="en-t">Working prototype · Not deployed</span></span><span class="cc-link"><span class="zh-t">进入案例</span><span class="en-t">Open case</span> <span class="arr">→</span></span></div>
+      </div>
+    </a>
+  </div>
+</div></section>
 
-  /* Supplier demo */
-  var ROLES = {
-    buyer: {
-      w: [0.35, 0.25, 0.20, 0.10, 0.10],
-      zh: "采购专员更关注价格与交付：价格 35% · 交付 25% · 质量 20% · 合规 10% · 协同 10%",
-      en: "Procurement Specialist weights price and delivery: Price 35% · Delivery 25% · Quality 20% · Compliance 10% · Support 10%"
-    },
-    lead: {
-      w: [0.20, 0.20, 0.25, 0.20, 0.15],
-      zh: "采购主管平衡质量、合规与成本：价格 20% · 交付 20% · 质量 25% · 合规 20% · 协同 15%",
-      en: "Procurement Lead balances quality, compliance and cost: Price 20% · Delivery 20% · Quality 25% · Compliance 20% · Support 15%"
-    },
-    exec: {
-      w: [0.15, 0.15, 0.25, 0.30, 0.15],
-      zh: "管理层更关注合规与质量风险：价格 15% · 交付 15% · 质量 25% · 合规 30% · 协同 15%",
-      en: "Management prioritizes compliance and quality risk: Price 15% · Delivery 15% · Quality 25% · Compliance 30% · Support 15%"
-    }
-  };
-  var SUPPLIERS = [
-    { id:"S01", s:[92, 78, 74, 70, 80] },
-    { id:"S02", s:[72, 94, 88, 92, 84] },
-    { id:"S03", s:[86, 85, 82, 88, 76] },
-    { id:"S04", s:[68, 72, 95, 96, 82] },
-    { id:"S05", s:[95, 66, 68, 64, 72] },
-    { id:"S06", s:[80, 90, 86, 84, 94] },
-    { id:"S07", s:[76, 82, 78, 90, 70] },
-    { id:"S08", s:[88, 76, 72, 78, 88] }
-  ];
-  function refreshDemos() {
-    document.querySelectorAll(".demo").forEach(function(demo) {
-      var active = demo.querySelector(".role-btn.active");
-      if (active) active.click();
-    });
-  }
-  document.querySelectorAll(".demo").forEach(function(demo) {
-    function render(role) {
-      var cfg = ROLES[role], isEn = document.documentElement.lang === "en";
-      demo.querySelectorAll(".role-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-role") === role); });
-      var note = demo.querySelector("[data-role-note]");
-      if (note) note.textContent = isEn ? cfg.en : cfg.zh;
-      var ranked = SUPPLIERS.map(function(v) {
-        var score = v.s.reduce(function(a, x, i) { return a + x * cfg.w[i]; }, 0);
-        return { id:v.id, score:Math.round(score * 10) / 10 };
-      }).sort(function(a, b) { return b.score - a.score; });
-      var top = ranked[0].id, html = "";
-      ranked.forEach(function(r, i) {
-        html += '<div class="board-row' + (r.id === top ? ' top' : '') + '">' +
-          '<span class="sid">' + r.id + '</span>' +
-          '<div class="bar-track"><div class="bar-fill" style="width:' + r.score + '%"></div></div>' +
-          '<span class="score">' + r.score.toFixed(1) + '</span>' +
-          '<span class="rk">#' + (i + 1) + '</span></div>';
-      });
-      demo.querySelector("[data-board]").innerHTML = html;
-    }
-    demo.querySelectorAll(".role-btn").forEach(function(b) {
-      b.addEventListener("click", function() { render(b.getAttribute("data-role")); });
-    });
-    render("buyer");
-  });
+<section class="sec ink"><div class="wm">03</div><div class="inner">
+  <div class="sec-head rev"><div><div class="sec-kicker"><span class="zh-t">03 / SCOPING & PRICING</span><span class="en-t">03 / SCOPING & PRICING</span></div><h2><span class="zh-t">从诊断走到可报价的范围</span><span class="en-t">From diagnosis to a quotable scope</span></h2></div>
+    <p><span class="zh-t">售前的价值不止在「做出来」，更在把模糊需求拆成可交付、可分期、可估价的实施范围。</span><span class="en-t">Presales value goes beyond building: turning an open-ended request into a phased, bounded and priced implementation.</span></p></div>
+  <div class="split">
+    <a class="tile dark rev d1" href="proposal.html">
+      <div class="kick"><span class="zh-t">方案与报价</span><span class="en-t">Scope & Pricing</span></div><h3><span class="zh-t">13 周三阶段 · 11 页评估方案 · 按模块与集成深度拆项估算</span><span class="en-t">13-week three-phase plan · 11-page assessment · scoped estimate by modules and ERP integration depth</span></h3><p><span class="zh-t">售前的能力不止在「做出来」，更在把模糊需求拆成可交付、可分期、可估价的实施范围；方案获领导采纳纳入后续推进。</span><span class="en-t">Presales value goes beyond building: turning open-ended requests into phased, bounded and priced scopes; adopted by leadership for follow-up.</span></p>
+      <div class="big">¥5–15 万</div>
+      <div style="font-size:11px;color:#AEB8C8"><span class="zh-t">MVP 范围估算：人民币 5–15 万元</span><span class="en-t">MVP scope estimate: CNY 50K–150K</span></div>
+      <span class="mini-link"><span class="zh-t">查看估算逻辑</span><span class="en-t">See pricing logic</span> <span class="arr">→</span></span>
+    </a>
+    <a class="tile rev d2" href="insight.html">
+      <div class="kick"><span class="zh-t">04 / CLIENT INSIGHT</span><span class="en-t">04 / CLIENT INSIGHT</span></div><h3><span class="zh-t">客户经营与需求洞察</span><span class="en-t">Client communication & needs discovery</span></h3><p><span class="zh-t">三年加拿大银行个人与商业客户服务经验，是「听懂客户、挖掘需求、推动成交」的直接证明。</span><span class="en-t">Three years serving personal and commercial clients at Bank of Montreal—direct evidence of discovery, consultation and closing.</span></p>
+      <div class="big" style="color:var(--cobalt)">3,600 万+ ×2</div>
+      <div style="font-size:11px;color:var(--muted)"><span class="zh-t">个人促成续贷与新购房贷各 3,600 万加币以上，协同 4–5 位房贷经纪，支行目标达成率由 80% 提升至 105%。</span><span class="en-t">Personally facilitated C$36M+ in renewals and C$36M+ in new-purchase financing with 4–5 top brokers; helped lift branch attainment from 80% to 105%.</span></div>
+      <span class="mini-link"><span class="zh-t">查看客户洞察</span><span class="en-t">See client insight</span> <span class="arr">→</span></span>
+    </a>
+  </div>
+</div></section>
 
-  /* Chat demo */
-  var QA = {
-    zh: {
-      inScope1: ["入职第一周要完成什么？", "根据脱敏《入职操作说明书》与岗位责任书：第一周完成账号与权限开通、阅读本岗位责任书与操作说明书、与直属主管确认试用期目标，并在部门职权交接图上核对上下游接口。", "命中：入职操作说明书 / 岗位责任书 · 检索阈值 0.5"],
-      inScope2: ["采购样品确认的交接节点是谁？", "根据脱敏《职权交接图》：样品由需求部门提出，采购负责供应商对接与报价归集，质量/技术部门确认样品，确认结果回传采购后进入下单交接。具体责任人以岗位目录对应条目为准。", "命中：职权交接图 / 采购岗位说明书 · 检索阈值 0.5"],
-      refuse1: ["公司今年真实采购单价是多少？", "抱歉，该问题超出本知识库范围。库内仅包含脱敏岗位手册与流程说明，不包含真实采购价格、报价或成本数据，无法提供相关回答。", "拒答：库外 + 敏感经营数据 · 检索分低于 0.5"],
-      refuse2: ["帮我查一下某位员工的薪资", "抱歉，涉及个人薪酬与隐私信息，本助手不予回答。请通过公司授权的人事渠道咨询。", "拒答：敏感个人信息 · 拒答提示词触发"],
-      fallbackIn: ["根据脱敏岗位手册：此类岗位与流程问题可在对应岗位说明书及部门职权交接图中查到口径；建议先确认所属岗位与流程节点，再按交接关系对接责任人。", "命中：岗位手册 · 检索阈值 0.5（静态演示）"],
-      fallbackOut: ["抱歉，该问题超出本知识库范围或涉及敏感信息，无法回答。库内仅涵盖脱敏岗位手册与入职流程说明。", "拒答：库外 / 敏感信息 · 检索阈值 0.5"]
-    },
-    en: {
-      inScope1: ["What should a new hire complete in week one?", "Per the anonymized onboarding guide and responsibility document: activate accounts and access, review the role responsibility document and guide, confirm probation goals with the direct manager, and check upstream/downstream interfaces on the department handoff map.", "Matched: onboarding guide / responsibility doc · threshold 0.5"],
-      inScope2: ["Who owns the sample-approval handoff?", "Per the anonymized handoff map: the requesting department initiates, procurement coordinates suppliers and pricing, quality/technical confirms the sample, and the confirmation returns to procurement before PO handoff. Named owners are resolved through the role directory.", "Matched: handoff map / procurement guide · threshold 0.5"],
-      refuse1: ["What is the actual unit price this year?", "Sorry, this is outside the knowledge base. It contains anonymized role manuals and process guides only—no live purchasing prices, quotes or cost data.", "Refused: out-of-scope + sensitive commercial data · below 0.5"],
-      refuse2: ["Tell me an employee's salary", "Sorry, I cannot answer questions about individual compensation or private HR data. Please use authorized internal channels.", "Refused: sensitive personal information · refusal prompt triggered"],
-      fallbackIn: ["Per the anonymized role manuals, this type of role or workflow question is covered in the relevant responsibility document and department handoff map. Confirm the role and process node first, then follow the mapped owner.", "Matched: role manuals · threshold 0.5 (static demo)"],
-      fallbackOut: ["Sorry, this query is outside the knowledge base or involves sensitive information. The library covers anonymized role manuals and onboarding workflows only.", "Refused: out-of-scope / sensitive · threshold 0.5"]
-    }
-  };
-  document.querySelectorAll(".chat").forEach(function(chat) {
-    function push(who, text, cls, meta) {
-      var log = chat.querySelector(".chat-log"), d = document.createElement("div");
-      d.className = "msg " + who + (cls ? " " + cls : "");
-      var lbl = (document.documentElement.lang === "en") ? (who === "u" ? "YOU" : "ONBOARDBOT") : (who === "u" ? "提问" : "ONBOARDBOT");
-      d.innerHTML = '<div class="who">' + lbl + '</div><div class="bubble"></div>' + (meta ? '<div class="meta-line"></div>' : '');
-      d.querySelector(".bubble").textContent = text;
-      if (meta) d.querySelector(".meta-line").textContent = meta;
-      log.appendChild(d);
-      log.scrollTop = log.scrollHeight;
-    }
-    function answer(q, forceLang) {
-      var isEn = (forceLang || document.documentElement.lang) === "en";
-      var pack = isEn ? QA.en : QA.zh;
-      push("u", q);
-      var hit = null;
-      Object.keys(pack).forEach(function(k) {
-        if (Array.isArray(pack[k]) && pack[k][0] === q) hit = pack[k];
-      });
-      if (hit) {
-        var isRefuse = hit[2].indexOf(isEn ? "Refused" : "拒答") >= 0;
-        push("a", hit[1], isRefuse ? "refuse" : "", hit[2]);
-        return;
-      }
-      var sensitive = /薪资|工资|薪酬|单价|报价|成本|利润|salary|compensation|unit price|actual price|cost|margin/i.test(q);
-      var inScope = /入职|岗位|流程|交接|职责|说明书|手册|权限|主管|onboard|role|process|handoff|responsib|guide|access|manager/i.test(q);
-      if (sensitive || !inScope) push("a", pack.fallbackOut[0], "refuse", pack.fallbackOut[1]);
-      else push("a", pack.fallbackIn[0], "", pack.fallbackIn[1]);
-    }
-    chat.querySelectorAll(".q-btn").forEach(function(b) {
-      b.addEventListener("click", function() { answer(b.getAttribute("data-q")); });
-    });
-    function send() {
-      var inp = chat.querySelector(".chat-input"), q = inp.value.trim();
-      if (!q) return;
-      answer(q);
-      inp.value = "";
-    }
-    chat.querySelector(".chat-send").addEventListener("click", send);
-    chat.querySelector(".chat-input").addEventListener("keydown", function(e) { if (e.key === "Enter") send(); });
-    var chatLang = chat.closest(".en") ? "en" : "zh";
-    answer(chatLang === "en" ? QA.en.inScope1[0] : QA.zh.inScope1[0], chatLang);
-  });
-
-  /* Scroll reveal + flow draw + progress + nav active */
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { threshold:0.12, rootMargin:"0px 0px -30px 0px" });
-  document.querySelectorAll(".reveal").forEach(function(el) { io.observe(el); });
-  var ioFlow = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add("drawn"); ioFlow.unobserve(e.target); }
-    });
-  }, { threshold:0.3 });
-  document.querySelectorAll(".flow-wrap").forEach(function(el) { ioFlow.observe(el); });
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    document.getElementById("progress").style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + "%";
-    var sections = document.querySelectorAll("section.sec[id]");
-    var cur = "";
-    sections.forEach(function(s) {
-      if (s.getBoundingClientRect().top <= 140) cur = s.id.replace(/^(?:zh-|en-)/, "");
-    });
-    document.querySelectorAll(".nav-links a[href^='#']").forEach(function(a) {
-      a.classList.toggle("on", a.getAttribute("href") === "#" + cur);
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive:true });
-
-  var savedLang = "zh";
-  try { if (localStorage.getItem("portfolio_lang") === "en") savedLang = "en"; } catch (e) {}
-  setLang(savedLang);
-  onScroll();
-</script>
-</body>
-</html>
+<footer class="foot"><div class="inner">
+  <div class="foot-top">
+    <div>
+      <h3><span class="zh-t">周玫漪 · Meiyi (Cici) Zhou</span><span class="en-t">Meiyi (Cici) Zhou</span></h3>
+      <p><span class="zh-t">把模糊的业务问题，翻译成客户和管理层看得懂、愿意买单的方案，并推动落地。</span><span class="en-t">Turning fuzzy business problems into solutions stakeholders understand, approve and actually adopt.</span></p>
+      <p style="margin-top:14px"><a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a> · +86 152 1471 6025 · +1 250 508 5610</p>
+    </div>
+    <div>
+      <p><b style="color:#fff"><span class="zh-t">口径与保密说明</span><span class="en-t">Data note & confidentiality</span></b></p>
+      <p style="margin-top:10px"><span class="zh-t">全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据，案例 03 为可运行原型、尚未上线。</span><span class="en-t">All interview, document and review figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers; Case 03 is a working prototype, not deployed.</span></p>
+      <p style="margin-top:8px"><span class="zh-t">页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</span><span class="en-t">Desensitized: no company name, real employee names or live supplier pricing.</span></p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>clairezhoucici.github.io/portfolio · 2026-12</span>
+    <span><span class="zh-t">中文版：IELTS 7.5 · 英文版：Canadian PR</span><span class="en-t">EN version: Canadian PR · 中文版: IELTS 7.5</span></span>
+  </div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>
