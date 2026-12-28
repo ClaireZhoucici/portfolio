@@ -56,33 +56,60 @@
   }
   bindTabs();
 
-  /* ---------- HOME: functional evidence ladder ---------- */
-  var LADDER = [
-    { stat: '47', unit: bi('场访谈 · 9 项流程痛点', 'interviews · 9 workflow pain points'),
+  /* ---------- HOME: functional orbit (click node / label / metric -> evidence) ---------- */
+  var ORBIT = [
+    { center: 'Problem', sub: bi('— 访谈与诊断', '— DISCOVERY'), arc: 552,
+      stat: '47', unit: bi('场访谈 · 9 项流程痛点', 'interviews · 9 workflow pain points'),
       text: bi('两人团队共同牵头一线访谈与 4 天驻场，复核 233 份岗位文件，把散乱诉求收敛为可讨论的问题清单。', 'Co-led 47 front-line interviews and 4 days on-site with one teammate, reviewed 233 documents, and converged scattered inputs into a discussable gap list.'),
       href: 'case-01.html', link: bi('看诊断案例 →', 'Open diagnosis case →') },
-    { stat: '5', unit: bi('个精选亮点 · 同源演示', 'highlights · same leadership demo'),
+    { center: 'Solution', sub: bi('— 可演示方案', '— SOLUTION'), arc: 322,
+      stat: '5', unit: bi('个精选亮点 · 同源演示', 'highlights · same leadership demo'),
       text: bi('从 6 模块体系中精选价格走势、五维评估、询价核价、AI 寻源与资讯溯源 5 个亮点，每处都可点击看到判断逻辑。', 'Five decision-critical highlights from the six-module leadership demo: price trend, 5-dim scoring, exact-match quote check, AI sourcing and traceable news.'),
       href: 'case-02.html', link: bi('看可点击看板 →', 'Open clickable dashboard →') },
-    { stat: '4', unit: bi('项核心交付获领导采纳', 'core deliverables adopted'),
+    { center: 'Adoption', sub: bi('— 领导采纳', '— ADOPTION'), arc: 46,
+      stat: '4', unit: bi('项核心交付获领导采纳', 'core deliverables adopted'),
       text: bi('文档体系、整改对照、评估方案与供应商看板均获公司领导采纳；评估方案给出 13 周三阶段与人民币 5–15 万元 MVP 范围。', 'Document set, remediation map, assessment and supplier dashboard were adopted by leadership; assessment scoped a 13-week roadmap and CNY 50K–150K MVP.'),
       href: 'proposal.html', link: bi('看方案与报价 →', 'Open scope & pricing →') }
   ];
-  var ladderIdx = 0;
-  function renderLadder() {
-    document.querySelectorAll('#ladder-list button').forEach(function (b, i) {
-      b.classList.toggle('on', i === ladderIdx);
+  var orbitIdx = 0;
+  function setStage(i, animate) {
+    orbitIdx = i;
+    var d = ORBIT[i];
+    document.querySelectorAll('.o-node').forEach(function (n) {
+      n.classList.toggle('on', n.getAttribute('data-ostep') === String(i));
     });
-    var box = document.querySelector('#ladder-detail');
+    document.querySelectorAll('#orbit-labels button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-ostep') === String(i));
+    });
+    document.querySelectorAll('#metric-band .metric').forEach(function (m) {
+      m.classList.toggle('on', m.getAttribute('data-ostep') === String(i));
+    });
+    var arc = document.querySelector('#o-arc');
+    if (arc) arc.setAttribute('stroke-dashoffset', d.arc);
+    var c = document.querySelector('#o-center'), cs = document.querySelector('#o-center-sub');
+    if (c) c.textContent = d.center;
+    if (cs) cs.textContent = d.sub;
+    var box = document.querySelector('#evidence');
     if (!box) return;
-    var d = LADDER[ladderIdx];
-    box.innerHTML = '<div class="d-stat">' + d.stat + '<em>' + d.unit + '</em></div>' +
+    box.innerHTML = '<div class="ev-top"><span class="ev-stat">' + d.stat + '</span><span class="ev-unit">' + d.unit + '</span></div>' +
       '<p>' + d.text + '</p><a href="' + d.href + '">' + d.link + '</a>';
+    if (animate) {
+      box.classList.remove('ev-in');
+      void box.offsetWidth;
+      box.classList.add('ev-in');
+    }
   }
-  document.querySelectorAll('#ladder-list button').forEach(function (b, i) {
-    b.addEventListener('click', function () { ladderIdx = i; renderLadder(); });
+  document.querySelectorAll('[data-ostep]').forEach(function (el) {
+    if (el.tagName === 'g') {
+      el.addEventListener('click', function () { setStage(parseInt(el.getAttribute('data-ostep'), 10), true); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStage(parseInt(el.getAttribute('data-ostep'), 10), true); }
+      });
+    } else {
+      el.addEventListener('click', function () { setStage(parseInt(el.getAttribute('data-ostep'), 10), true); });
+    }
   });
-  if (document.querySelector('#ladder-list')) renderLadder();
+  if (document.querySelector('#evidence')) setStage(0, false);
 
   /* ---------- HIGHLIGHT 1: price trend chart (functional time horizons) ---------- */
   var TL = {
@@ -138,7 +165,7 @@
     function x(i) { return L + (i / (d.a.length - 1)) * pw; }
     function y(v) { return T + ph - ((v - min) / (max - min)) * ph; }
     var s = '';
-    s += '<text x="' + L + '" y="22" font-size="11" font-weight="700" fill="#163A32">' + d.title + '</text>';
+    s += '<text x="' + L + '" y="22" font-size="11" font-weight="700" fill="#16324F">' + d.title + '</text>';
     for (var g = 0; g <= 4; g++) {
       var v = min + (max - min) * g / 4, gy = y(v);
       s += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#E3DFD5" stroke-width="0.8"/>';
@@ -147,21 +174,21 @@
     function path(arr) {
       return arr.map(function (v, i) { return (v > 0 ? (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1) : ''); }).join(' ');
     }
-    s += '<path d="' + path(d.a) + '" fill="none" stroke="#163A32" stroke-width="2.2" stroke-linejoin="round"/>';
-    s += '<path d="' + path(d.b) + '" fill="none" stroke="#B78A4B" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>';
-    d.a.forEach(function (v, i) { if (v > 0) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="#163A32"/>'; });
+    s += '<path d="' + path(d.a) + '" fill="none" stroke="#16324F" stroke-width="2.2" stroke-linejoin="round"/>';
+    s += '<path d="' + path(d.b) + '" fill="none" stroke="#E86A33" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+    d.a.forEach(function (v, i) { if (v > 0) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="#16324F"/>'; });
     d.b.forEach(function (v, i) {
       if (v <= 0) return;
-      var col = '#B78A4B';
+      var col = '#E86A33';
       if (d.marks) { col = v < d.a[i] ? '#2F6F52' : (v > d.a[i] ? '#A63D2F' : '#8A8A8A'); }
-      s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="4" fill="' + col + '" stroke="#FAF9F6" stroke-width="1"/>';
+      s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="4" fill="' + col + '" stroke="#FAF8F4" stroke-width="1"/>';
     });
     d.labels.forEach(function (lb, i) {
       if (lb) s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="9.5" fill="#6B7570">' + lb + '</text>';
     });
-    s += '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (L + 18) + '" y2="' + (H - 4) + '" stroke="#163A32" stroke-width="2.2"/>';
+    s += '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (L + 18) + '" y2="' + (H - 4) + '" stroke="#16324F" stroke-width="2.2"/>';
     s += '<text x="' + (L + 23) + '" y="' + (H - 1) + '" font-size="9.5" fill="#6B7570">' + (d.a === TL.month.a ? bi('镀锌板', 'Galvanized') : bi('市场网价', 'Market rate')) + '</text>';
-    s += '<line x1="' + (L + 108) + '" y1="' + (H - 4) + '" x2="' + (L + 126) + '" y2="' + (H - 4) + '" stroke="#B78A4B" stroke-width="2" stroke-dasharray="5 3"/>';
+    s += '<line x1="' + (L + 108) + '" y1="' + (H - 4) + '" x2="' + (L + 126) + '" y2="' + (H - 4) + '" stroke="#E86A33" stroke-width="2" stroke-dasharray="5 3"/>';
     s += '<text x="' + (L + 131) + '" y="' + (H - 1) + '" font-size="9.5" fill="#6B7570">' + (d.a === TL.month.a ? bi('冷轧板', 'Cold-rolled') : bi('公司采购价', 'Purchase price')) + '</text>';
     if (d.note) s += '<text x="' + L + '" y="42" font-size="9.5" fill="#2F6F52">' + d.note + '</text>';
     svg.innerHTML = s;
@@ -235,11 +262,11 @@
       }).join('');
       var labels = names.map(function (n, i) {
         var ang = (-90 + i*72) * Math.PI/180, lx = 150 + Math.cos(ang)*112, ly = 150 + Math.sin(ang)*112;
-        return '<text x="' + lx.toFixed(1) + '" y="' + (ly+4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#163A32">' + n + '</text>';
+        return '<text x="' + lx.toFixed(1) + '" y="' + (ly+4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#16324F">' + n + '</text>';
       }).join('');
       svg.innerHTML = grid + axes +
-        '<polygon points="' + pts(avg) + '" fill="rgba(183,138,75,.12)" stroke="#B78A4B" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-        '<polygon points="' + pts(DIMS.map(function(k){return sel[k];})) + '" fill="rgba(22,58,50,.16)" stroke="#163A32" stroke-width="2"/>' +
+        '<polygon points="' + pts(avg) + '" fill="rgba(232,106,51,.12)" stroke="#E86A33" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<polygon points="' + pts(DIMS.map(function(k){return sel[k];})) + '" fill="rgba(22,50,79,.16)" stroke="#16324F" stroke-width="2"/>' +
         labels +
         '<text x="150" y="292" text-anchor="middle" font-size="9.5" fill="#6B7570">' + supId + ' ' + bi('五维画像（实线）vs 均值（虚线）', 'profile (solid) vs average (dashed)') + '</text>';
     }
@@ -425,7 +452,7 @@
   if (document.querySelector('#calc-box')) calcScope();
 
   function refreshDynamic() {
-    renderLadder(); renderPriceChart(); renderBoard(); renderFlow(); renderNews(); calcScope();
+    setStage(orbitIdx, false); renderPriceChart(); renderBoard(); renderFlow(); renderNews(); calcScope();
     var log = document.querySelector('#chat-log');
     if (log) { log.innerHTML = ''; answerQA('in1'); }
   }

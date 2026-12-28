@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>周玫漪 · 售前与数字化方案作品集 | Meiyi (Cici) Zhou · Presales Portfolio</title>
 <meta name="description" content="把模糊的业务问题，翻译成客户和管理层看得懂、愿意买单的方案，并推动落地。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF9F6' stroke='%23163A32' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23163A32' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='5' fill='%23B78A4B'%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF8F4' stroke='%2316324F' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23E86A33' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='5' fill='%2316324F'%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -26,7 +26,12 @@
 <section class="hero"><div class="inner hero-in">
   <div>
     <div class="eyebrow"><span class="zh-t">售前 · 方案设计 · 管理层交付</span><span class="en-t">PRESALES · SOLUTION DESIGN · STAKEHOLDER DELIVERY</span></div>
-    <h1><span class="zh-t">把模糊的业务问题，</span><span class="en-t">Turning fuzzy business</span><br><span class="hl"><span class="zh-t">翻译成看得懂的方案</span><span class="en-t">problems into solutions</span></span><br><span class="zh-t">并推动落地。</span><span class="en-t">stakeholders can understand, approve and adopt.</span></h1>
+    <h1>
+      <span class="zh-t">把模糊的业务问题，</span><span class="en-t">Turning fuzzy business</span><br>
+      <span class="zh-t">翻译成客户和管理层</span><span class="en-t">problems into solutions</span><br>
+      <span class="hl"><span class="zh-t">看得懂、愿意买单</span><span class="en-t">stakeholders understand</span></span><span class="zh-t">的方案</span><span class="star">*</span><br>
+      <span class="zh-t">并推动落地。</span><span class="en-t">and actually adopt.</span>
+    </h1>
     <p class="lead"><span class="zh-t">周玫漪 · 售前与数字化方案作品集。从需求访谈、流程诊断、可点击演示到范围报价与领导采纳，展示完整的「客户问题 → 方案落地」闭环。</span><span class="en-t">Meiyi (Cici) Zhou · Presales & Solution Portfolio. From discovery interviews and process diagnosis to clickable demos, scoped pricing and leadership adoption.</span></p>
     <div class="role"><span class="zh-t">目标岗位：售前顾问 / 解决方案顾问 / 业务分析与客户实施</span><span class="en-t">Target roles: Presales Consultant / Solution Consultant / Business Analyst & Client Delivery</span></div>
     <div class="hero-cta">
@@ -40,67 +45,78 @@
     </div>
   </div>
 
-  <div class="ladder">
-    <div class="lk"><span class="zh-t">从问题到采纳 · 点击任一步看证据</span><span class="en-t">FROM PROBLEM TO ADOPTION · CLICK A STEP</span></div>
-    <div class="ladder-list" id="ladder-list">
-      <button data-step="0" class="on"><span class="no">01</span><b><span class="zh-t">访谈</span><span class="en-t">Listen</span></b><span class="hint"><span class="zh-t">47 场 · 9 项痛点</span><span class="en-t">47 interviews · 9 pains</span></span></button>
-      <button data-step="1"><span class="no">02</span><b><span class="zh-t">演示</span><span class="en-t">Demo</span></b><span class="hint"><span class="zh-t">5 个亮点 · 同源看板</span><span class="en-t">5 highlights · same demo</span></span></button>
-      <button data-step="2"><span class="no">03</span><b><span class="zh-t">采纳</span><span class="en-t">Adoption</span></b><span class="hint"><span class="zh-t">4 项核心交付</span><span class="en-t">4 deliverables adopted</span></span></button>
+  <div class="orbit-stage">
+    <svg class="orbit enter" id="orbit" viewBox="0 0 360 360" role="img" aria-label="Problem to Solution to Adoption">
+      <circle class="o-ring r3" cx="180" cy="180" r="152"/>
+      <circle class="o-ring r2" cx="180" cy="180" r="122"/>
+      <circle class="o-ring r1" cx="180" cy="180" r="92"/>
+      <circle class="o-arc" id="o-arc" cx="180" cy="180" r="122" transform="rotate(-90 180 180)" stroke-dasharray="766.5" stroke-dashoffset="552"/>
+      <circle class="o-core" cx="180" cy="180" r="62"/>
+      <text class="o-center" id="o-center" x="180" y="176" text-anchor="middle">Problem</text>
+      <text class="o-center-sub" id="o-center-sub" x="180" y="197" text-anchor="middle">— SOLUTION</text>
+
+      <g class="o-node on" data-ostep="0" role="button" tabindex="0" aria-label="Problem">
+        <circle cx="180" cy="28" r="15" fill="transparent"/>
+        <circle cx="180" cy="28" r="5" fill="#16324F"/>
+      </g>
+      <g class="o-node" data-ostep="1" role="button" tabindex="0" aria-label="Solution">
+        <circle cx="332" cy="180" r="15" fill="transparent"/>
+        <polygon points="332,172.5 339.5,180 332,187.5 324.5,180" fill="#E86A33"/>
+      </g>
+      <g class="o-node" data-ostep="2" role="button" tabindex="0" aria-label="Adoption">
+        <circle cx="180" cy="302" r="15" fill="transparent"/>
+        <circle cx="180" cy="302" r="5" fill="#16324F"/>
+      </g>
+      <circle cx="58" cy="180" r="4" fill="#16324F"/>
+      <circle cx="180" cy="88" r="3.5" fill="#16324F"/>
+      <text class="o-tip" x="180" y="352" text-anchor="middle"><span class="zh-t">点击节点，看每一步的真实证据</span><span class="en-t">CLICK A NODE FOR EVIDENCE</span></text>
+    </svg>
+    <div class="orbit-labels" id="orbit-labels">
+      <button data-ostep="0" class="on"><span class="zh-t">问题</span><span class="en-t">Problem</span></button>
+      <button data-ostep="1"><span class="zh-t">方案</span><span class="en-t">Solution</span></button>
+      <button data-ostep="2"><span class="zh-t">采纳</span><span class="en-t">Adoption</span></button>
     </div>
-    <div class="ladder-detail" id="ladder-detail"></div>
+    <div class="evidence" id="evidence"></div>
   </div>
 </div>
-<div class="metric-band">
-  <div class="metric"><div class="num">47</div><div class="mcap"><span class="zh-t">场岗位访谈 · 两人团队共同牵头</span><span class="en-t">role interviews · co-led with one teammate</span></div></div>
-  <div class="metric"><div class="num">233</div><div class="mcap"><span class="zh-t">份岗位文件复核与一致性审查</span><span class="en-t">documents reviewed for consistency</span></div></div>
-  <div class="metric"><div class="num">9</div><div class="mcap"><span class="zh-t">项流程痛点 · 13 周三阶段路线</span><span class="en-t">pain points · 13-week roadmap</span></div></div>
-  <div class="metric"><div class="num">4</div><div class="mcap"><span class="zh-t">项核心交付获公司领导采纳</span><span class="en-t">core deliverables adopted by leadership</span></div></div>
+<div class="metric-band" id="metric-band">
+  <button class="metric on" data-ostep="0"><div class="num">47</div><div class="mcap"><span class="zh-t">场岗位访谈 · 两人团队共同牵头</span><span class="en-t">role interviews · co-led with one teammate</span></div></button>
+  <button class="metric" data-ostep="0"><div class="num">233</div><div class="mcap"><span class="zh-t">份岗位文件复核与一致性审查</span><span class="en-t">documents reviewed for consistency</span></div></button>
+  <button class="metric" data-ostep="1"><div class="num">9</div><div class="mcap"><span class="zh-t">项流程痛点 · 13 周三阶段路线</span><span class="en-t">pain points · 13-week roadmap</span></div></button>
+  <button class="metric" data-ostep="2"><div class="num">4</div><div class="mcap"><span class="zh-t">项核心交付获公司领导采纳</span><span class="en-t">core deliverables adopted by leadership</span></div></button>
 </div>
 </section>
 
 <section class="sec"><div class="wm">01</div><div class="inner">
-  <div class="sec-head"><div><div class="sec-kicker"><span class="zh-t">01 / HOW I WORK</span><span class="en-t">01 / HOW I WORK</span></div><h2><span class="zh-t">从客户问题到方案落地</span><span class="en-t">From client problem to adopted solution</span></h2></div>
-    <p><span class="zh-t">售前不是写文档，而是让客户在决策前就「看得见」方案长什么样、要花多少钱、分几步落地。</span><span class="en-t">Presales is not about writing documents. It is about letting decision-makers see the solution, its cost and its rollout path before they commit.</span></p></div>
-  <div class="roadmap">
-    <div class="rm-card"><div class="sn">01</div><h4><span class="zh-t">听懂问题</span><span class="en-t">Listen</span></h4><p><span class="zh-t">一线访谈与驻场观察，分清真实痛点与表述诉求</span><span class="en-t">Front-line interviews and on-site observation to separate stated requests from real pain</span></p><span class="chip"><span class="zh-t">47 场访谈 · 4 天驻场</span><span class="en-t">47 interviews · 4 days on-site</span></span></div>
-    <div class="rm-card"><div class="sn">02</div><h4><span class="zh-t">结构化诊断</span><span class="en-t">Diagnose</span></h4><p><span class="zh-t">文件盘点与一致性审查，把散乱信息收敛成问题清单</span><span class="en-t">Document audit and consistency review to converge scattered inputs into a gap list</span></p><span class="chip"><span class="zh-t">233 份复核 · 9 项痛点</span><span class="en-t">233 docs · 9 pain points</span></span></div>
-    <div class="rm-card"><div class="sn">03</div><h4><span class="zh-t">设计可演示方案</span><span class="en-t">Design to demo</span></h4><p><span class="zh-t">用看板、原型与改前改后对照，让方案可讨论</span><span class="en-t">Dashboards, prototypes and before/after views that make options discussable</span></p><span class="chip"><span class="zh-t">5 个看板亮点 · RAG 原型</span><span class="en-t">5 dashboard highlights · RAG prototype</span></span></div>
-    <div class="rm-card"><div class="sn">04</div><h4><span class="zh-t">讲清范围与报价</span><span class="en-t">Scope & price</span></h4><p><span class="zh-t">拆阶段、定边界、估投入，把方案变成决策依据</span><span class="en-t">Break into phases, set boundaries and estimate investment for a decision-ready proposal</span></p><span class="chip"><span class="zh-t">13 周三阶段 · 5–15 万</span><span class="en-t">13 weeks · CNY 50K–150K</span></span></div>
-    <div class="rm-card"><div class="sn">05</div><h4><span class="zh-t">推动采纳落地</span><span class="en-t">Drive adoption</span></h4><p><span class="zh-t">对齐管理层与业务口径，交付可执行的整改与路线</span><span class="en-t">Align leadership and business owners around an executable remediation and roadmap</span></p><span class="chip"><span class="zh-t">四项核心交付获采纳</span><span class="en-t">4 core deliverables adopted</span></span></div>
-  </div>
-  <div class="note"><strong><span class="zh-t">数字口径说明：</span><span class="en-t">Data note: </span></strong> <span class="zh-t">全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据；案例 03 为可运行原型，尚未上线。页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</span><span class="en-t">All figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers; Case 03 is a working prototype, not deployed. Desensitized: no company name, real employee names or live supplier pricing.</span></div>
-</div></section>
-
-<section class="sec white"><div class="wm">02</div><div class="inner">
-  <div class="sec-head"><div><div class="sec-kicker"><span class="zh-t">02 / SELECTED CASES</span><span class="en-t">02 / SELECTED CASES</span></div><h2><span class="zh-t">三个案例：问题 → 方案 → 演示 → 采纳</span><span class="en-t">Three cases: Problem → Solution → Demo → Adoption</span></h2></div>
-    <p><span class="zh-t">点击每张卡片进入独立案例页，查看完整四步旅程与可交互演示。</span><span class="en-t">Open each case page for the full four-step journey and interactive demos.</span></p></div>
+  <div class="sec-head"><div><div class="sec-kicker">01 / SELECTED CASES</div><h2><span class="zh-t">三个案例：从问题到采纳</span><span class="en-t">Three cases: Problem → Adoption</span></h2></div>
+    <p><span class="zh-t">每个案例都可点开，查看完整四步旅程与可交互演示。</span><span class="en-t">Open each case for the full four-step journey and interactive demos.</span></p></div>
   <div class="case-grid">
     <a class="case-card" href="case-01.html">
-      <div class="cc-visual v1"><span class="cc-no">01</span><span class="cc-tag"><span class="zh-t">CASE 01 · 组织与流程诊断</span><span class="en-t">CASE 01 · DIAGNOSIS</span></span>
+      <div class="cc-visual v1"><span class="cc-no">01</span><span class="cc-tag">CASE 01 · <span class="zh-t">组织与流程诊断</span><span class="en-t">DIAGNOSIS</span></span>
         <div class="bars"><i style="height:18px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:30px"></i><i style="height:44px"></i></div>
-        <span class="cc-mini">11 <span class="zh-t">个部门</span><span class="en-t">departments</span> · 70+ <span class="zh-t">岗位目录</span><span class="en-t">role folders</span> · 233 <span class="zh-t">份复核</span><span class="en-t">docs reviewed</span></span></div>
-      <div class="cc-body"><h3><span class="zh-t">岗位与组织文档体系建设</span><span class="en-t">Role & Organization Documentation System</span></h3><div class="sub"><span class="zh-t">11 个部门、70+ 岗位目录｜含跨文件一致性审查与数字化评估方案</span><span class="en-t">11 departments, 70+ role folders｜with consistency review and digitalization assessment</span></div>
+        <span class="cc-mini">11 <span class="zh-t">个部门</span><span class="en-t">departments</span> · 70+ <span class="zh-t">岗位目录</span><span class="en-t">role folders</span></span></div>
+      <div class="cc-body"><h3><span class="zh-t">岗位与组织文档体系建设</span><span class="en-t">Role & Organization Documentation System</span></h3><div class="sub"><span class="zh-t">含跨文件一致性审查与数字化评估方案</span><span class="en-t">With consistency review and digitalization assessment</span></div>
         <div class="cc-steps">
           <div><b><span class="zh-t">问题</span><span class="en-t">PROBLEM</span></b><span><span class="zh-t">职责边界不清、考核口径不一、交接关系缺失。</span><span class="en-t">Unclear boundaries, inconsistent KPIs, missing handoffs.</span></span></div><div><b><span class="zh-t">方案</span><span class="en-t">SOLUTION</span></b><span><span class="zh-t">四层文档体系与统一岗位语言。</span><span class="en-t">Four-layer documentation system and one shared role language.</span></span></div>
-          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">改前改后对照 + 16 项问题 / 20 项整改。</span><span class="en-t">Before/after views + 16 gaps / 20-item remediation.</span></span></div><div><b><span class="zh-t">采纳</span><span class="en-t">ADOPTION</span></b><span><span class="zh-t">文档体系、整改对照与评估方案均获采纳。</span><span class="en-t">Document set, remediation map and assessment adopted.</span></span></div>
+          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">改前改后对照 + 16 项问题 / 20 项整改。</span><span class="en-t">Before/after views + 16 gaps / 20-item remediation.</span></span></div><div><b><span class="zh-t">采纳</span><span class="en-t">ADOPTION</span></b><span><span class="zh-t">四项核心交付均获公司领导采纳。</span><span class="en-t">All four core deliverables adopted.</span></span></div>
         </div>
         <div class="cc-foot"><span class="badge"><span class="zh-t">四项核心交付均获采纳</span><span class="en-t">All four core deliverables adopted</span></span><span class="cc-link"><span class="zh-t">进入案例</span><span class="en-t">Open case</span> <span class="arr">→</span></span></div>
       </div>
     </a>
     <a class="case-card" href="case-02.html">
-      <div class="cc-visual v2"><span class="cc-no">02</span><span class="cc-tag"><span class="zh-t">CASE 02 · 可点击演示</span><span class="en-t">CASE 02 · CLICKABLE DEMO</span></span>
+      <div class="cc-visual v2"><span class="cc-no">02</span><span class="cc-tag">CASE 02 · <span class="zh-t">可点击演示</span><span class="en-t">CLICKABLE DEMO</span></span>
         <div class="bars"><i style="height:40px"></i><i style="height:34px"></i><i style="height:30px"></i><i style="height:24px"></i><i style="height:20px"></i></div>
-        <span class="cc-mini">5 <span class="zh-t">个亮点</span><span class="en-t">highlights</span> · 5 <span class="zh-t">评分维度</span><span class="en-t">dimensions</span> · 8 <span class="zh-t">家虚拟供应商</span><span class="en-t">simulated suppliers</span></span></div>
-      <div class="cc-body"><h3><span class="zh-t">供应商绩效评估看板 Demo</span><span class="en-t">Supplier Evaluation Dashboard Demo</span></h3><div class="sub"><span class="zh-t">采购核价单点试点｜6 模块体系中精选 5 个亮点 · 3 类角色</span><span class="en-t">Procurement pilot｜5 highlights from a 6-module system · 3 roles</span></div>
+        <span class="cc-mini">5 <span class="zh-t">个亮点</span><span class="en-t">highlights</span> · 5 <span class="zh-t">评分维度</span><span class="en-t">dimensions</span></span></div>
+      <div class="cc-body"><h3><span class="zh-t">供应商绩效评估看板 Demo</span><span class="en-t">Supplier Evaluation Dashboard Demo</span></h3><div class="sub"><span class="zh-t">采购核价单点试点｜3 类角色实时重排</span><span class="en-t">Procurement pilot｜3 roles with live re-ranking</span></div>
         <div class="cc-steps">
           <div><b><span class="zh-t">问题</span><span class="en-t">PROBLEM</span></b><span><span class="zh-t">准入、核价与交接信息分散，缺少统一评估视角。</span><span class="en-t">Fragmented admission, pricing and handoffs; no shared evaluation view.</span></span></div><div><b><span class="zh-t">方案</span><span class="en-t">SOLUTION</span></b><span><span class="zh-t">四天驻场映射流程，设计角色化加权评分。</span><span class="en-t">Four days on-site to map process and role-based weighted scoring.</span></span></div>
-          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">价格对照、五维评估、询价核价、AI 寻源、资讯溯源。</span><span class="en-t">Price trend, 5-dim scoring, price check, AI sourcing, news traceability.</span></span></div><div><b><span class="zh-t">采纳</span><span class="en-t">ADOPTION</span></b><span><span class="zh-t">修复 10 项问题，方案获公司领导采纳。</span><span class="en-t">10 issues fixed; adopted by company leadership.</span></span></div>
+          <div><b><span class="zh-t">演示</span><span class="en-t">DEMO</span></b><span><span class="zh-t">价格对照、五维评估、询价核价、AI 寻源与资讯溯源。</span><span class="en-t">Price trend, 5-dim scoring, exact-match quote check, AI sourcing, news.</span></span></div><div><b><span class="zh-t">采纳</span><span class="en-t">ADOPTION</span></b><span><span class="zh-t">修复 10 项问题，方案获公司领导采纳。</span><span class="en-t">10 issues fixed; adopted by company leadership.</span></span></div>
         </div>
         <div class="cc-foot"><span class="badge"><span class="zh-t">获领导采纳</span><span class="en-t">Adopted by leadership</span></span><span class="cc-link"><span class="zh-t">进入演示</span><span class="en-t">Open demo</span> <span class="arr">→</span></span></div>
       </div>
     </a>
     <a class="case-card" href="case-03.html">
-      <div class="cc-visual v3"><span class="cc-no">03</span><span class="cc-tag"><span class="zh-t">CASE 03 · 边界与风险把控</span><span class="en-t">CASE 03 · GUARDRAILS</span></span>
+      <div class="cc-visual v3"><span class="cc-no">03</span><span class="cc-tag">CASE 03 · <span class="zh-t">边界与风险把控</span><span class="en-t">GUARDRAILS</span></span>
         <div class="bubble"><span class="zh-t">入职第一周要完成什么？</span><span class="en-t">What should a new hire complete in week one?</span></div><div class="bubble refuse"><span class="zh-t">抱歉，该问题超出知识库范围，无法回答。</span><span class="en-t">Sorry, that query is outside the knowledge base.</span></div>
         <span class="cc-mini">Dify Chatflow · 0.5 <span class="zh-t">检索阈值</span><span class="en-t">retrieval threshold</span></span></div>
       <div class="cc-body"><h3><span class="zh-t">OnboardBot 新人入职 RAG 知识助手</span><span class="en-t">OnboardBot, RAG Knowledge Assistant</span></h3><div class="sub"><span class="zh-t">个人项目｜Dify Chatflow 可运行原型 · 十段式 PRD</span><span class="en-t">Independent project｜Working Dify Chatflow prototype · 10-part PRD</span></div>
@@ -114,18 +130,18 @@
   </div>
 </div></section>
 
-<section class="sec soft"><div class="wm">03</div><div class="inner">
-  <div class="sec-head"><div><div class="sec-kicker"><span class="zh-t">03 / SCOPING & PRICING</span><span class="en-t">03 / SCOPING & PRICING</span></div><h2><span class="zh-t">从诊断走到可报价的范围</span><span class="en-t">From diagnosis to a quotable scope</span></h2></div>
-    <p><span class="zh-t">售前的价值不止在「做出来」，更在把模糊需求拆成可交付、可分期、可估价的实施范围。</span><span class="en-t">Presales value goes beyond building: turning an open-ended request into a phased, bounded and priced implementation.</span></p></div>
+<section class="sec soft"><div class="wm">02</div><div class="inner">
+  <div class="sec-head"><div><div class="sec-kicker">02 / SCOPING & CLIENT INSIGHT</div><h2><span class="zh-t">从可报价的范围，到客户经营的功底</span><span class="en-t">From a quotable scope to client-facing depth</span></h2></div>
+    <p><span class="zh-t">把模糊需求拆成可交付、可分期、可估价的实施范围，并用一线客户经验支撑需求判断。</span><span class="en-t">Turning open-ended requests into phased, priced scopes—backed by hands-on client discovery experience.</span></p></div>
   <div class="split">
     <a class="tile" href="proposal.html">
-      <div class="kick"><span class="zh-t">方案与报价</span><span class="en-t">Scope & Pricing</span></div><h3><span class="zh-t">13 周三阶段 · 11 页评估方案 · 按模块与集成深度拆项估算</span><span class="en-t">13-week three-phase plan · 11-page assessment · scoped estimate by modules and ERP integration depth</span></h3><p><span class="zh-t">售前的能力不止在「做出来」，更在把模糊需求拆成可交付、可分期、可估价的实施范围；方案获领导采纳纳入后续推进。</span><span class="en-t">Presales value goes beyond building: turning open-ended requests into phased, bounded and priced scopes; adopted by leadership for follow-up.</span></p>
+      <div class="kick"><span class="zh-t">方案与报价</span><span class="en-t">Scope & Pricing</span></div><h3><span class="zh-t">13 周三阶段 · 按模块与集成深度拆项估算</span><span class="en-t">13-week three-phase plan · scoped by module and integration depth</span></h3>
       <div class="big">¥5–15 <span style="font-size:20px;font-family:var(--sans)"><span class="zh-t">万</span><span class="en-t">万 CNY</span></span></div>
-      <div style="font-size:11px;color:var(--muted)"><span class="zh-t">MVP 范围估算：人民币 5–15 万元</span><span class="en-t">MVP scope estimate: CNY 50K–150K</span></div>
+      <div style="font-size:11px;color:var(--muted)"><span class="zh-t">MVP 范围估算：人民币 5–15 万元 · 方案获领导采纳纳入后续推进</span><span class="en-t">MVP scope estimate: CNY 50K–150K · adopted by leadership for follow-up</span></div>
       <span class="mini-link"><span class="zh-t">查看估算逻辑</span><span class="en-t">See pricing logic</span> <span class="arr">→</span></span>
     </a>
     <a class="tile alt" href="insight.html">
-      <div class="kick"><span class="zh-t">04 / CLIENT INSIGHT</span><span class="en-t">04 / CLIENT INSIGHT</span></div><h3><span class="zh-t">客户经营与需求洞察</span><span class="en-t">Client communication & needs discovery</span></h3><p><span class="zh-t">三年加拿大银行个人与商业客户服务经验，是「听懂客户、挖掘需求、推动成交」的直接证明。</span><span class="en-t">Three years serving personal and commercial clients at Bank of Montreal—direct evidence of discovery, consultation and closing.</span></p>
+      <div class="kick"><span class="zh-t">客户经营与需求洞察</span><span class="en-t">Client Discovery & Advisory</span></div><h3><span class="zh-t">三年加拿大银行个人与商业客户服务经验</span><span class="en-t">Three years serving personal and commercial clients in Canada</span></h3>
       <div class="big">3,600 万+ ×2</div>
       <div style="font-size:11px;color:var(--muted)"><span class="zh-t">个人促成续贷与新购房贷各 3,600 万加币以上，协同 4–5 位房贷经纪，支行目标达成率由 80% 提升至 105%。</span><span class="en-t">Personally facilitated C$36M+ in renewals and C$36M+ in new-purchase financing with 4–5 top brokers; helped lift branch attainment from 80% to 105%.</span></div>
       <span class="mini-link"><span class="zh-t">查看客户洞察</span><span class="en-t">See client insight</span> <span class="arr">→</span></span>
@@ -137,13 +153,11 @@
   <div class="foot-top">
     <div>
       <h3><span class="zh-t">周玫漪 · Meiyi (Cici) Zhou</span><span class="en-t">Meiyi (Cici) Zhou</span></h3>
-      <p><span class="zh-t">把模糊的业务问题，翻译成客户和管理层看得懂、愿意买单的方案，并推动落地。</span><span class="en-t">Turning fuzzy business problems into solutions stakeholders understand, approve and actually adopt.</span></p>
-      <p style="margin-top:12px"><a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a> · +86 152 1471 6025 · +1 250 508 5610</p>
+      <p style="margin-top:8px"><a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a> · +86 152 1471 6025 · +1 250 508 5610</p>
     </div>
     <div>
       <p><b style="color:var(--ink)"><span class="zh-t">口径与保密说明</span><span class="en-t">Data note & confidentiality</span></b></p>
-      <p style="margin-top:8px"><span class="zh-t">全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据，案例 03 为可运行原型、尚未上线。</span><span class="en-t">All interview, document and review figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers; Case 03 is a working prototype, not deployed.</span></p>
-      <p style="margin-top:6px"><span class="zh-t">页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</span><span class="en-t">Desensitized: no company name, real employee names or live supplier pricing.</span></p>
+      <p style="margin-top:8px"><span class="zh-t">全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据，案例 03 为可运行原型、尚未上线。页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</span><span class="en-t">All figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers; Case 03 is a working prototype, not deployed. Desensitized: no company name, real employee names or live supplier pricing.</span></p>
     </div>
   </div>
   <div class="foot-bottom">
