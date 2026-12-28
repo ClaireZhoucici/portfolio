@@ -2,10 +2,12 @@
 (function () {
   var LANG = 'zh';
   try { if (localStorage.getItem('portfolio_lang') === 'en') LANG = 'en'; } catch (e) {}
-  function setLang(l) {
+  function en() { return LANG === 'en'; }
+  function bi(zh, e) { return en() ? e : zh; }
+
+  function applyLang(l) {
     LANG = l;
     document.documentElement.lang = (l === 'en') ? 'en' : 'zh-CN';
-    try { localStorage.setItem('portfolio_lang', l); } catch (e) {}
     document.querySelectorAll('.langbar button').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-lang') === l);
     });
@@ -15,28 +17,15 @@
     if (typeof refreshDynamic === 'function') refreshDynamic();
   }
   document.querySelectorAll('.langbar button').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      if (l === LANG) return;
+      try { localStorage.setItem('portfolio_lang', l); } catch (e) {}
+      location.reload();
+    });
   });
 
-  /* page transition curtain */
-  var leaving = false;
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href]');
-    if (!a || leaving) return;
-    var href = a.getAttribute('href');
-    if (!href || href.charAt(0) === '#' || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0 || a.target === '_blank') return;
-    leaving = true;
-    document.body.classList.add('leaving');
-    setTimeout(function () { location.href = href; }, 380);
-    e.preventDefault();
-  });
-  window.addEventListener('pageshow', function () {
-    document.body.classList.remove('leaving');
-    document.body.classList.add('entering');
-    setTimeout(function () { document.body.classList.remove('entering'); }, 60);
-  });
-
-  /* progress bar + nav active */
+  /* functional reading progress + active nav */
   var prog = document.querySelector('.progress');
   function onScroll() {
     var h = document.documentElement.scrollHeight - window.innerHeight;
@@ -49,97 +38,7 @@
     if (a.getAttribute('href') === here) a.classList.add('on');
   });
 
-  /* click ripple */
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('.ripple, .btn, .tab, .orbit-steps button, .rm-card');
-    if (!t) return;
-    var r = t.getBoundingClientRect();
-    var s = document.createElement('span');
-    s.className = 'rp';
-    var d = Math.max(r.width, r.height) * 0.7;
-    s.style.width = s.style.height = d + 'px';
-    s.style.left = (e.clientX - r.left - d / 2) + 'px';
-    s.style.top = (e.clientY - r.top - d / 2) + 'px';
-    t.appendChild(s);
-    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 600);
-  });
-
-  /* reveal on scroll */
-  var revs = document.querySelectorAll('.rev');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.08 });
-    revs.forEach(function (r) { io.observe(r); });
-  } else {
-    revs.forEach(function (r) { r.classList.add('in'); });
-  }
-
-  /* count up */
-  document.querySelectorAll('[data-count]').forEach(function (el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var suffix = el.getAttribute('data-suffix') || '';
-    var started = false;
-    function run() {
-      if (started) return; started = true;
-      var t0 = performance.now(), dur = 900;
-      function frame(t) {
-        var p = Math.min(1, (t - t0) / dur);
-        var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        el.textContent = v + suffix;
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-    if ('IntersectionObserver' in window) {
-      var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .2 });
-      o.observe(el);
-    } else run();
-  });
-
-  /* interactive orbit */
-  var ORBIT = [
-    { zh: 'Problem', en: 'Problem', subZh: '→ SOLUTION', subEn: '→ SOLUTION', ring: 0 },
-    { zh: '访谈', en: 'Listen', subZh: '47 INTERVIEWS', subEn: '47 INTERVIEWS', ring: 1 },
-    { zh: '诊断', en: 'Diagnose', subZh: '9 PAIN POINTS', subEn: '9 PAIN POINTS', ring: 2 },
-    { zh: '演示', en: 'Demo', subZh: '6 MODULES', subEn: '6 MODULES', ring: 3 },
-    { zh: '采纳', en: 'ADOPTED', subZh: '4 DELIVERABLES', subEn: '4 DELIVERABLES', ring: 4 }
-  ];
-  var orbitIdx = 0;
-  function renderOrbit() {
-    var d = ORBIT[orbitIdx], en = LANG === 'en';
-    var t = document.querySelector('.orbit-title');
-    var s = document.querySelector('.orbit-sub');
-    if (t) t.textContent = en ? d.en : d.zh;
-    if (s) s.textContent = en ? d.subEn : d.subZh;
-    var wrap = document.querySelector('.orbit-wrap');
-    if (wrap) {
-      wrap.classList.add('pulse');
-      wrap.classList.toggle('active', orbitIdx > 0);
-      setTimeout(function () { wrap.classList.remove('pulse'); }, 520);
-    }
-    document.querySelectorAll('.orbit-ring').forEach(function (r, i) {
-      r.classList.toggle('hi', i <= d.ring && orbitIdx > 0);
-    });
-    document.querySelectorAll('.orbit-steps button').forEach(function (b, i) {
-      b.classList.toggle('on', i === orbitIdx);
-    });
-  }
-  document.querySelectorAll('.orbit-steps button').forEach(function (b, i) {
-    b.addEventListener('click', function () { orbitIdx = i; renderOrbit(); });
-  });
-  if (document.querySelector('.orbit-wrap')) renderOrbit();
-
-  /* roadmap card click -> orbit sync */
-  document.querySelectorAll('.rm-card').forEach(function (c, i) {
-    c.addEventListener('click', function () {
-      document.querySelectorAll('.rm-card').forEach(function (x) { x.classList.remove('on'); });
-      c.classList.add('on');
-      if (document.querySelector('.orbit-wrap')) { orbitIdx = Math.min(i + 1, 4); renderOrbit(); }
-    });
-  });
-
-  /* tabs (generic) */
+  /* generic tabs: only show/hide real content */
   function bindTabs() {
     document.querySelectorAll('[data-tabgroup]').forEach(function (g) {
       var name = g.getAttribute('data-tabgroup');
@@ -157,7 +56,126 @@
   }
   bindTabs();
 
-  /* Supplier board data (aligned with the detailed demo presented to leadership) */
+  /* ---------- HOME: functional evidence ladder ---------- */
+  var LADDER = [
+    { stat: '47', unit: bi('场访谈 · 9 项流程痛点', 'interviews · 9 workflow pain points'),
+      text: bi('两人团队共同牵头一线访谈与 4 天驻场，复核 233 份岗位文件，把散乱诉求收敛为可讨论的问题清单。', 'Co-led 47 front-line interviews and 4 days on-site with one teammate, reviewed 233 documents, and converged scattered inputs into a discussable gap list.'),
+      href: 'case-01.html', link: bi('看诊断案例 →', 'Open diagnosis case →') },
+    { stat: '5', unit: bi('个精选亮点 · 同源演示', 'highlights · same leadership demo'),
+      text: bi('从 6 模块体系中精选价格走势、五维评估、询价核价、AI 寻源与资讯溯源 5 个亮点，每处都可点击看到判断逻辑。', 'Five decision-critical highlights from the six-module leadership demo: price trend, 5-dim scoring, exact-match quote check, AI sourcing and traceable news.'),
+      href: 'case-02.html', link: bi('看可点击看板 →', 'Open clickable dashboard →') },
+    { stat: '4', unit: bi('项核心交付获领导采纳', 'core deliverables adopted'),
+      text: bi('文档体系、整改对照、评估方案与供应商看板均获公司领导采纳；评估方案给出 13 周三阶段与人民币 5–15 万元 MVP 范围。', 'Document set, remediation map, assessment and supplier dashboard were adopted by leadership; assessment scoped a 13-week roadmap and CNY 50K–150K MVP.'),
+      href: 'proposal.html', link: bi('看方案与报价 →', 'Open scope & pricing →') }
+  ];
+  var ladderIdx = 0;
+  function renderLadder() {
+    document.querySelectorAll('#ladder-list button').forEach(function (b, i) {
+      b.classList.toggle('on', i === ladderIdx);
+    });
+    var box = document.querySelector('#ladder-detail');
+    if (!box) return;
+    var d = LADDER[ladderIdx];
+    box.innerHTML = '<div class="d-stat">' + d.stat + '<em>' + d.unit + '</em></div>' +
+      '<p>' + d.text + '</p><a href="' + d.href + '">' + d.link + '</a>';
+  }
+  document.querySelectorAll('#ladder-list button').forEach(function (b, i) {
+    b.addEventListener('click', function () { ladderIdx = i; renderLadder(); });
+  });
+  if (document.querySelector('#ladder-list')) renderLadder();
+
+  /* ---------- HIGHLIGHT 1: price trend chart (functional time horizons) ---------- */
+  var TL = {
+    compare: {
+      title: bi('采购对照：市场网价 vs 公司采购价（镀锌板 1.0mm · 元/吨）', 'Benchmark: market rate vs purchase price (galvanized 1.0mm · CNY/t)'),
+      labels: ['01','02','03','04','05','06','07','08'],
+      a: [3860, 3890, 3920, 3950, 3930, 3910, 3940, 3920],
+      b: [3820, 3890, 3880, 3900, 3860, 3910, 3870, 3850],
+      marks: true,
+      note: bi('4 笔采购加权均价 3,850，同期市场 3,920，偏差 -1.8%（买对）；红点表示高于同期市场。', '4 purchases weighted avg 3,850 vs market 3,920, variance -1.8% (bought well); red marks indicate above market.')
+    },
+    day: {
+      title: bi('日视图：Mysteel 天津网价走势（示意）', 'Daily view: Tianjin market rate (illustrative)'),
+      labels: ['D1','D2','D3','D4','D5','D6','D7','D8'],
+      a: [3880, 3895, 3910, 3900, 3925, 3940, 3930, 3920],
+      b: [3860, 3880, 3890, 3900, 3895, 3910, 3900, 3885]
+    },
+    week: {
+      title: bi('周视图：市场网价 vs 采购价（示意）', 'Weekly view: market rate vs purchase price (illustrative)'),
+      labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
+      a: [3820, 3850, 3880, 3910, 3900, 3930, 3920, 3950],
+      b: [3800, 3830, 3890, 3880, 3870, 3900, 3890, 3910]
+    },
+    month: {
+      title: bi('月视图：镀锌板 / 冷轧板双材质路径（趋势估算）', 'Monthly view: galvanized vs cold-rolled (trend estimate)'),
+      labels: ['1月','2月','3月','4月','5月','6月','7月','8月'],
+      a: [3810, 3840, 3890, 3920, 3900, 3940, 3960, 3930],
+      b: [4050, 4080, 4120, 4150, 4110, 4160, 4190, 4170]
+    },
+    year: {
+      title: bi('年视图：年度均价与采购对照（趋势估算）', 'Yearly view: annual average vs purchase (trend estimate)'),
+      labels: ['2020','2021','2022','2023','2024','2025','2026','*'],
+      a: [3620, 4980, 4560, 4040, 3920, 3860, 3910, 3920],
+      b: [3580, 4920, 4500, 3990, 3880, 3820, 3850, 3850]
+    },
+    '5y': {
+      title: bi('近 5 年：主材价格区间与趋势估算', 'Last 5 years: material price band (trend estimate)'),
+      labels: ['2022','2023','2024','2025','2026','','',''],
+      a: [4560, 4040, 3920, 3860, 3910, 0, 0, 0],
+      b: [4500, 3990, 3880, 3820, 3850, 0, 0, 0]
+    }
+  };
+  var tlKey = 'compare';
+  function renderPriceChart() {
+    var svg = document.querySelector('#price-chart');
+    if (!svg) return;
+    var d = TL[tlKey];
+    var vals = d.a.concat(d.b).filter(function (v) { return v > 0; });
+    var min = Math.floor((Math.min.apply(null, vals) - 120) / 100) * 100;
+    var max = Math.ceil((Math.max.apply(null, vals) + 120) / 100) * 100;
+    var L = 58, R = 20, T = 56, B = 34, W = 760, H = 260;
+    var pw = W - L - R, ph = H - T - B;
+    function x(i) { return L + (i / (d.a.length - 1)) * pw; }
+    function y(v) { return T + ph - ((v - min) / (max - min)) * ph; }
+    var s = '';
+    s += '<text x="' + L + '" y="22" font-size="11" font-weight="700" fill="#163A32">' + d.title + '</text>';
+    for (var g = 0; g <= 4; g++) {
+      var v = min + (max - min) * g / 4, gy = y(v);
+      s += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#E3DFD5" stroke-width="0.8"/>';
+      s += '<text x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#6B7570">' + Math.round(v) + '</text>';
+    }
+    function path(arr) {
+      return arr.map(function (v, i) { return (v > 0 ? (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1) : ''); }).join(' ');
+    }
+    s += '<path d="' + path(d.a) + '" fill="none" stroke="#163A32" stroke-width="2.2" stroke-linejoin="round"/>';
+    s += '<path d="' + path(d.b) + '" fill="none" stroke="#B78A4B" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+    d.a.forEach(function (v, i) { if (v > 0) s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="#163A32"/>'; });
+    d.b.forEach(function (v, i) {
+      if (v <= 0) return;
+      var col = '#B78A4B';
+      if (d.marks) { col = v < d.a[i] ? '#2F6F52' : (v > d.a[i] ? '#A63D2F' : '#8A8A8A'); }
+      s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="4" fill="' + col + '" stroke="#FAF9F6" stroke-width="1"/>';
+    });
+    d.labels.forEach(function (lb, i) {
+      if (lb) s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="9.5" fill="#6B7570">' + lb + '</text>';
+    });
+    s += '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (L + 18) + '" y2="' + (H - 4) + '" stroke="#163A32" stroke-width="2.2"/>';
+    s += '<text x="' + (L + 23) + '" y="' + (H - 1) + '" font-size="9.5" fill="#6B7570">' + (d.a === TL.month.a ? bi('镀锌板', 'Galvanized') : bi('市场网价', 'Market rate')) + '</text>';
+    s += '<line x1="' + (L + 108) + '" y1="' + (H - 4) + '" x2="' + (L + 126) + '" y2="' + (H - 4) + '" stroke="#B78A4B" stroke-width="2" stroke-dasharray="5 3"/>';
+    s += '<text x="' + (L + 131) + '" y="' + (H - 1) + '" font-size="9.5" fill="#6B7570">' + (d.a === TL.month.a ? bi('冷轧板', 'Cold-rolled') : bi('公司采购价', 'Purchase price')) + '</text>';
+    if (d.note) s += '<text x="' + L + '" y="42" font-size="9.5" fill="#2F6F52">' + d.note + '</text>';
+    svg.innerHTML = s;
+  }
+  document.querySelectorAll('#tl-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tlKey = b.getAttribute('data-tl');
+      document.querySelectorAll('#tl-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderPriceChart();
+    });
+  });
+  if (document.querySelector('#price-chart')) renderPriceChart();
+
+  /* ---------- HIGHLIGHT 2: five-dimension scoring ---------- */
   var SUP = [
     { id: 'S06', quality: 4.7, delivery: 4.5, price: 4.2, service: 4.0, cooperation: 4.4 },
     { id: 'S03', quality: 4.5, delivery: 4.3, price: 4.4, service: 3.8, cooperation: 4.0 },
@@ -173,74 +191,180 @@
     lead: { w: { quality: .40, delivery: .30, price: .15, service: .08, cooperation: .07 }, id: 1 },
     mgmt: { w: { quality: .45, delivery: .25, price: .10, service: .10, cooperation: .10 }, id: 2 }
   };
-  var roleKey = 'specialist';
+  var DIMS = ['quality', 'delivery', 'price', 'service', 'cooperation'];
+  var DIMN = { zh: ['质量','交期','价格','服务','配合'], en: ['Quality','Delivery','Price','Service','Cooperation'] };
+  var CONCL = { A: bi('可准入', 'Admit'), B: bi('待观察', 'Watch'), C: bi('不建议', 'Not recommended'), D: bi('待评估', 'Reassess') };
+  var roleKey = 'specialist', supId = 'S06';
   function grade(t) { return t >= 4.2 ? 'A' : (t >= 3.5 ? 'B' : (t >= 2.8 ? 'C' : 'D')); }
-  function score(s, w) {
-    return Math.round((s.quality*w.quality + s.delivery*w.delivery + s.price*w.price + s.service*w.service + s.cooperation*w.cooperation)*100)/100;
-  }
+  function score(s, w) { return Math.round((s.quality*w.quality + s.delivery*w.delivery + s.price*w.price + s.service*w.service + s.cooperation*w.cooperation)*100)/100; }
   function renderBoard() {
-    var cfg = ROLES[roleKey], en = LANG === 'en';
-    var w = cfg.w;
+    var w = ROLES[roleKey].w;
+    var names = DIMN[en() ? 'en' : 'zh'];
+    var wt = document.querySelector('#board-weights');
+    if (wt) wt.innerHTML = names.map(function (n, i) { return '<span class="wchip">' + n + ' ' + Math.round(w[DIMS[i]]*100) + '%</span>'; }).join('');
     var list = SUP.map(function (s) { return { id: s.id, total: score(s, w), d: s }; }).sort(function (a,b) { return b.total - a.total; });
     var bars = document.querySelector('#board-bars');
     if (bars) {
-      bars.innerHTML = list.map(function (x, i) {
-        return '<div class="brow"><span class="sid">' + x.id + '</span><div class="track"><div class="fill" style="width:' + (x.total/5*100).toFixed(1) + '%"></div></div>' +
-          '<span class="score">' + x.total.toFixed(1) + '</span><span class="rank">#' + (i+1) + '</span></div>';
+      bars.innerHTML = list.map(function (x) {
+        var g = grade(x.total);
+        return '<div class="brow' + (x.id === supId ? ' on' : '') + '" data-sup="' + x.id + '"><span class="sid">' + x.id +
+          '</span><div class="track"><div class="fill" style="width:' + (x.total/5*100).toFixed(1) + '%"></div></div>' +
+          '<span class="score">' + x.total.toFixed(2) + '</span><span class="grade g-' + g + '">' + g + ' · ' + CONCL[g] + '</span></div>';
       }).join('');
+      bars.querySelectorAll('.brow').forEach(function (r) {
+        r.addEventListener('click', function () { supId = r.getAttribute('data-sup'); renderBoard(); });
+      });
     }
-    var wt = document.querySelector('#board-weights');
-    if (wt) {
-      var names = en ? ['Quality','Delivery','Price','Service','Cooperation'] : ['质量','交付','价格','服务','配合'];
-      wt.innerHTML = names.map(function (n, i) {
-        var k = ['quality','delivery','price','service','cooperation'][i];
-        return '<span class="wchip">' + n + ' ' + Math.round(w[k]*100) + '%</span>';
+    /* radar: selected supplier vs 8-supplier average */
+    var svg = document.querySelector('#radar-svg');
+    if (svg) {
+      var sel = SUP.filter(function (s) { return s.id === supId; })[0] || SUP[0];
+      var avg = DIMS.map(function (k) { return SUP.reduce(function (s,x){return s+x[k];},0)/SUP.length; });
+      var pts = function (arr) {
+        return arr.map(function (v, i) {
+          var ang = (-90 + i*72) * Math.PI/180, r = v/5*88;
+          return (150 + Math.cos(ang)*r).toFixed(1) + ',' + (150 + Math.sin(ang)*r).toFixed(1);
+        }).join(' ');
+      };
+      var grid = [1,2,3,4,5].map(function (lv) {
+        return '<polygon points="' + pts([lv,lv,lv,lv,lv]) + '" fill="none" stroke="#E3DFD5" stroke-width="0.9"/>';
       }).join('');
+      var axes = DIMS.map(function (_, i) {
+        var ang = (-90 + i*72) * Math.PI/180;
+        return '<line x1="150" y1="150" x2="' + (150 + Math.cos(ang)*88).toFixed(1) + '" y2="' + (150 + Math.sin(ang)*88).toFixed(1) + '" stroke="#E3DFD5" stroke-width="0.9"/>';
+      }).join('');
+      var labels = names.map(function (n, i) {
+        var ang = (-90 + i*72) * Math.PI/180, lx = 150 + Math.cos(ang)*112, ly = 150 + Math.sin(ang)*112;
+        return '<text x="' + lx.toFixed(1) + '" y="' + (ly+4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#163A32">' + n + '</text>';
+      }).join('');
+      svg.innerHTML = grid + axes +
+        '<polygon points="' + pts(avg) + '" fill="rgba(183,138,75,.12)" stroke="#B78A4B" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<polygon points="' + pts(DIMS.map(function(k){return sel[k];})) + '" fill="rgba(22,58,50,.16)" stroke="#163A32" stroke-width="2"/>' +
+        labels +
+        '<text x="150" y="292" text-anchor="middle" font-size="9.5" fill="#6B7570">' + supId + ' ' + bi('五维画像（实线）vs 均值（虚线）', 'profile (solid) vs average (dashed)') + '</text>';
     }
-    var desc = document.querySelector('#board-role-note');
-    if (desc) {
-      var txt = [
-        (en ? 'Specialist weights price and delivery: ' : '采购专员更关注价格与交付：') + (en ? 'Quality 35% · Delivery 25% · Price 20% · Service 10% · Cooperation 10%' : '质量 35% · 交付 25% · 价格 20% · 服务 10% · 配合 10%'),
-        (en ? 'Lead weights quality and delivery: ' : '采购主管更关注质量与交付：') + (en ? 'Quality 40% · Delivery 30% · Price 15% · Service 8% · Cooperation 7%' : '质量 40% · 交付 30% · 价格 15% · 服务 8% · 配合 7%'),
-        (en ? 'Management weights quality and compliance: ' : '管理层更关注质量与稳定：') + (en ? 'Quality 45% · Delivery 25% · Price 10% · Service 10% · Cooperation 10%' : '质量 45% · 交付 25% · 价格 10% · 服务 10% · 配合 10%')
-      ];
-      desc.textContent = txt[cfg.id];
+    var det = document.querySelector('#sup-detail');
+    if (det) {
+      var s2 = SUP.filter(function (x) { return x.id === supId; })[0] || SUP[0];
+      var t = score(s2, w), g = grade(t);
+      var best = DIMS.slice().sort(function (a,b) { return s2[b]-s2[a]; })[0];
+      var worst = DIMS.slice().sort(function (a,b) { return s2[a]-s2[b]; })[0];
+      var ni = DIMN[en() ? 'en' : 'zh'];
+      det.innerHTML = '<b style="color:var(--ink)">' + supId + ' · ' + t.toFixed(2) + ' / ' + g + '（' + CONCL[g] + '）</b><br>' +
+        bi('强项：', 'Strength: ') + ni[DIMS.indexOf(best)] + ' ' + s2[best].toFixed(1) + '　' + bi('短板：', 'Weakness: ') + ni[DIMS.indexOf(worst)] + ' ' + s2[worst].toFixed(1) + '<br>' +
+        bi('判断依据：综合分按当前角色权重计算；准入结论由人工确认，AI 仅给初判。', 'Basis: weighted composite under the selected role; admission requires human confirmation, AI only advises.');
     }
-    var kp = document.querySelector('#board-kpis');
-    if (kp) {
-      var a = list.filter(function(x){return grade(x.total)==='A';}).length;
-      var b = list.filter(function(x){return grade(x.total)==='B';}).length;
-      var labels = en ? [['8','Simulated suppliers'],[a+' / '+b,'Grade A / B (admit)'],['4','Auto-alert rules'],['6','Modules · 3 roles']]
-                      : [['8','家虚拟供应商'],[a+' / '+b,'A / B 级（可准入）'],['4','类自动预警规则'],['6','模块 · 3 类角色']];
-      kp.innerHTML = labels.map(function (x) { return '<div class="bkpi"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
-    }
-    var poly = document.querySelector('#radar-poly');
-    if (poly) {
-      var dims = ['quality','delivery','price','service','cooperation'];
-      var avg = dims.map(function (k) { return SUP.reduce(function (s,x){return s+x[k];},0)/SUP.length; });
-      var pts = avg.map(function (v, i) {
-        var ang = (-90 + i*72) * Math.PI/180, r = v/5*88;
-        return (150 + Math.cos(ang)*r).toFixed(1) + ',' + (150 + Math.sin(ang)*r).toFixed(1);
-      }).join(' ');
-      poly.setAttribute('points', pts);
-    }
-    document.querySelectorAll('.role-btn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-role') === roleKey); });
+    document.querySelectorAll('#role-tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-role') === roleKey); });
   }
-  document.querySelectorAll('.role-btn').forEach(function (b) {
+  document.querySelectorAll('#role-tabs button').forEach(function (b) {
     b.addEventListener('click', function () { roleKey = b.getAttribute('data-role'); renderBoard(); });
   });
   if (document.querySelector('#board-bars')) renderBoard();
 
-  /* rubric modal */
-  var mask = document.querySelector('#rubric-modal');
-  if (mask) {
-    document.querySelectorAll('.rubric-open').forEach(function (b) {
-      b.addEventListener('click', function () { mask.classList.add('on'); });
+  /* ---------- HIGHLIGHT 3: historical benchmark toggle ---------- */
+  var ht = document.querySelector('#hist-toggle');
+  if (ht) {
+    ht.addEventListener('click', function () {
+      var box = document.querySelector('#hist-box');
+      var open = box.style.display !== 'none';
+      box.style.display = open ? 'none' : 'block';
+      ht.classList.toggle('on', !open);
+      ht.innerHTML = open ? bi('展开历史价基准对照（3 条）', 'Show historical benchmarks (3)')
+                          : bi('收起历史价基准对照', 'Hide historical benchmarks');
     });
-    mask.addEventListener('click', function (e) { if (e.target === mask || e.target.closest('.rubric-close')) mask.classList.remove('on'); });
   }
 
-  /* Q&A demo */
+  /* ---------- HIGHLIGHT 4: AI sourcing pipeline ---------- */
+  var FLOW = [
+    { title: bi('AI 线索 · 24 条待核', 'AI leads · 24 to verify'),
+      text: bi('从公开渠道按品类与资质自动筛出线索，只记录公开可核实信息；联系方式标「演示-待核验」，疑似同一家公司提示人工比对，不自动合并。', 'Leads screened from public channels by category and credentials. Only verifiable public fields are recorded; contacts marked "demo - to verify"; suspected duplicates flagged for human comparison, never auto-merged.'),
+      gate: bi('闸门：人工核验来源与主体唯一性后才可转候选。', 'Gate: human verification of source and entity uniqueness before becoming a candidate.') },
+    { title: bi('候选 · 9 家审核中', 'Candidates · 9 under review'),
+      text: bi('按渠道、工厂、资质、联系方式 / 链接筛选候选，缩小优先跟进范围；展开可见物料、规格与参考价，链接直达供应商详情页。', 'Filter by channel, factory, credentials and links to narrow priorities; expandable materials, specs and reference prices with direct links to supplier detail pages.'),
+      gate: bi('闸门：转正前不打分、不触发预警，避免未核实主体进入绩效体系。', 'Gate: no scoring or alerts before approval, keeping unverified entities out of performance tracking.') },
+    { title: bi('在用 · 8 家已建档', 'Active · 8 on file'),
+      text: bi('审核通过后进入供应商总表，作为唯一档案与评分入口；质量、交期、价格、服务、配合五维打分与准入结论集中呈现。', 'Approved suppliers enter the single master profile and scoring table, with five-dimension scores and admission conclusions in one place.'),
+      gate: bi('闸门：导入、改分、审核权限分离，变更写审计日志、不物理删除。', 'Gate: import, scoring and approval rights are separated; changes are audit-logged, never physically deleted.') }
+  ];
+  var flowIdx = 0;
+  function renderFlow() {
+    var box = document.querySelector('#flow-detail');
+    if (!box) return;
+    var d = FLOW[flowIdx];
+    box.innerHTML = '<b style="color:var(--ink)">' + d.title + '</b><br>' + d.text +
+      '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--gold);font-weight:700">' + d.gate + '</div>';
+    document.querySelectorAll('#flow-tabs button').forEach(function (b, i) { b.classList.toggle('on', i === flowIdx); });
+  }
+  document.querySelectorAll('#flow-tabs button').forEach(function (b, i) {
+    b.addEventListener('click', function () { flowIdx = i; renderFlow(); });
+  });
+  if (document.querySelector('#flow-detail')) renderFlow();
+
+  /* ---------- HIGHLIGHT 5: news ticker (functional rotation + source links) ---------- */
+  var NEWS = [
+    { cat: bi('原材料行情', 'Materials'), src: 'Mysteel 我的钢铁网', url: 'https://www.mysteel.com/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：镀锌板现货网价周度波动跟踪', 'Sample: weekly galvanized sheet spot-price movement'),
+      d: bi('演示文案，非真实新闻。用于展示行情与采购价同图对照的数据入口，以及来源与日期标注方式。', 'Illustrative copy, not live news. Shows how market data enters the price-benchmark chart with source and date labels.'),
+      link: bi('与仪表盘价格走势联动，辅助判断议价时机', 'Links to the price-trend chart for negotiation timing') },
+    { cat: bi('美国关税', 'US Tariffs'), src: 'USTR', url: 'https://ustr.gov/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：户外休闲品类关税动态调整提示', 'Sample: tariff adjustment watch for outdoor leisure categories'),
+      d: bi('演示文案，非真实新闻。展示关税动态如何按品类归类并推送至采购与管理层。', 'Illustrative copy, not live news. Shows how tariff updates are categorized and routed to procurement and management.'),
+      link: bi('与供应商预警联动，提示报价重议与备选寻源', 'Links to supplier alerts for renegotiation or alternate sourcing') },
+    { cat: bi('进出口政策', 'Trade Policy'), src: bi('中国海关总署 / 商务部', 'China Customs / MOFCOM'), url: 'http://www.customs.gov.cn/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：出口报关与史料的合规口径更新', 'Sample: export declaration and documentation compliance update'),
+      d: bi('演示文案，非真实新闻。展示政策类资讯的原文链接可点开核对，避免二手转述失真。', 'Illustrative copy, not live news. Demonstrates direct original-source links to avoid distorted second-hand summaries.'),
+      link: bi('与采购交接节点联动，更新合规检查项', 'Links to procurement handoff checklists') },
+    { cat: bi('汇率', 'FX'), src: 'Reuters', url: 'https://www.reuters.com/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：加元 / 人民币汇率波动观察', 'Sample: CAD / CNY FX movement watch'),
+      d: bi('演示文案，非真实新闻。展示外部宏观信息如何与进口主材成本口径并列查阅。', 'Illustrative copy, not live news. Shows how macro signals sit alongside imported-material cost bases.'),
+      link: bi('辅助核算进口报价的成本区间', 'Supports cost-range checks on imported quotes') },
+    { cat: bi('海运', 'Freight'), src: 'Reuters', url: 'https://www.reuters.com/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：美西航线运价与交期波动提示', 'Sample: US West Coast freight rate and transit-time watch'),
+      d: bi('演示文案，非真实新闻。展示运价变化与供应商交期评估的组合视角。', 'Illustrative copy, not live news. Combines freight movement with supplier delivery assessments.'),
+      link: bi('与交期评分和陆运天数估算联动', 'Links to delivery scoring and transit-day estimates') },
+    { cat: bi('钢铁产能', 'Steel Output'), src: 'Mysteel 我的钢铁网', url: 'https://www.mysteel.com/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：重点钢厂开工率与库存周报入口', 'Sample: mill utilization and inventory weekly entry'),
+      d: bi('演示文案，非真实新闻。展示产能与库存指标如何作为价格趋势判断的背景信息。', 'Illustrative copy, not live news. Provides context behind price-trend readings.'),
+      link: bi('辅助判断大盘同步上涨还是单家异常抬价', 'Helps distinguish market-wide rises from single-supplier hikes') },
+    { cat: bi('环保政策', 'Env. Policy'), src: bi('商务部 / 权威站点', 'MOFCOM / Authority'), url: 'https://www.mofcom.gov.cn/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：表面处理与排放合规要求跟踪', 'Sample: surface-treatment and emissions compliance watch'),
+      d: bi('演示文案，非真实新闻。展示合规风险如何沉淀为供应商资质核验项。', 'Illustrative copy, not live news. Shows how compliance risks become supplier credential checks.'),
+      link: bi('与准入资质校验联动', 'Links to admission credential checks') },
+    { cat: bi('行业快讯', 'Industry'), src: '上海期货交易所', url: 'https://www.shfe.com.cn/', date: 'DEMO · 2026-12',
+      t: bi('演示样例：钢材期货主力合约波动提示', 'Sample: steel futures front-month movement watch'),
+      d: bi('演示文案，非真实新闻。展示交易所公开数据作为行情参照的接入位置。', 'Illustrative copy, not live news. Shows where exchange data enters as a market reference.'),
+      link: bi('辅助判断锁定框架价或分批采购的时机', 'Supports framework-price vs staggered-purchase timing') }
+  ];
+  var newsIdx = 0, newsTimer = null, newsPaused = false;
+  function renderNews() {
+    var box = document.querySelector('#news-card');
+    if (!box) return;
+    var d = NEWS[newsIdx];
+    box.innerHTML = '<div class="nt-meta">' + d.cat + ' · ' + d.src + ' · ' + d.date + ' · ' + bi('演示样例，非真实新闻', 'Illustrative sample, not live news') + '</div>' +
+      '<h4>' + d.t + '</h4><p>' + d.d + '</p>' +
+      '<a href="' + d.url + '" target="_blank" rel="noopener">' + bi('前往权威来源站点核对原文', 'Open authoritative source site') + ' ↗</a>' +
+      '<div style="margin-top:8px;font-size:10.5px;color:var(--gold);font-weight:700">' + d.link + '</div>';
+    document.querySelectorAll('#news-tabs button').forEach(function (b, i) { b.classList.toggle('on', i === newsIdx); });
+  }
+  document.querySelectorAll('#news-tabs button').forEach(function (b, i) {
+    b.addEventListener('click', function () { newsIdx = i; renderNews(); });
+  });
+  var newsCard = document.querySelector('#news-card');
+  if (newsCard) {
+    newsCard.addEventListener('mouseenter', function () { newsPaused = true; });
+    newsCard.addEventListener('mouseleave', function () { newsPaused = false; });
+    renderNews();
+    newsTimer = setInterval(function () {
+      var p5 = document.querySelector('[data-panelgroup="hl"][data-panel="p5"]');
+      if (!newsPaused && p5 && p5.classList.contains('on')) {
+        newsIdx = (newsIdx + 1) % NEWS.length;
+        renderNews();
+      }
+    }, 6000);
+    if (newsTimer && newsTimer.unref) newsTimer.unref();
+  }
+
+  /* ---------- CASE 03: Q&A guardrail demo ---------- */
   var QADATA = {
     in1: { zhQ: '入职第一周要完成什么？', enQ: 'What should a new hire complete in week one?', zhA: '根据脱敏岗位手册：入职第一周需完成岗位说明书确认、部门职权交接关系核对、系统与账号开通检查，以及与带教人确认首月交付口径。', enA: 'Per the anonymized role manuals: confirm the role description, verify department handoff lines, check system access, and align on first-month deliverables with your buddy.', zhS: '命中：岗位手册 · 检索阈值 0.5（静态演示）', enS: 'Matched: role manuals · threshold 0.5 (static demo)' },
     in2: { zhQ: '采购样品确认的交接节点是谁？', enQ: 'Who owns the sample-approval handoff?', zhA: '根据脱敏岗位手册与职权交接图：样品确认由采购专员发起、需求部门复核、采购主管确认后进入下单接口；具体责任人以对应部门交接图为准。', enA: 'Per the role manuals and handoff maps: Procurement Specialist initiates, the requesting department reviews, and the Procurement Lead confirms before the PO handoff.', zhS: '命中：职权交接图 · 检索阈值 0.5（静态演示）', enS: 'Matched: handoff map · threshold 0.5 (static demo)' },
@@ -257,8 +381,8 @@
   function answerQA(key) {
     var log = document.querySelector('#chat-log');
     if (!log || !QADATA[key]) return;
-    var d = QADATA[key], en = LANG === 'en';
-    pushChat(log, en ? d.enQ : d.zhQ, en ? d.enA : d.zhA, en ? d.enS : d.zhS, !!d.refuse);
+    var d = QADATA[key];
+    pushChat(log, en() ? d.enQ : d.zhQ, en() ? d.enA : d.zhA, en() ? d.enS : d.zhS, !!d.refuse);
   }
   document.querySelectorAll('.qa-btn').forEach(function (b) {
     b.addEventListener('click', function () { answerQA(b.getAttribute('data-qa')); });
@@ -270,32 +394,30 @@
       var inp = qaf.querySelector('input');
       var q = (inp.value || '').trim();
       if (!q) return;
-      var log = document.querySelector('#chat-log'), en = LANG === 'en';
       var low = q.toLowerCase();
       var sensitive = /薪资|工资|单价|价格|salary|unit price|actual price/.test(low);
       var inScope = /入职|岗位|交接|说明书|流程|onboard|role|handoff|week one|manual/.test(low);
       if (sensitive || !inScope) {
-        pushChat(log, q, en ? QADATA.out1.enA : QADATA.out1.zhA, en ? QADATA.out1.enS : QADATA.out1.zhS, true);
+        pushChat(document.querySelector('#chat-log'), q, en() ? QADATA.out1.enA : QADATA.out1.zhA, en() ? QADATA.out1.enS : QADATA.out1.zhS, true);
       } else {
-        pushChat(log, q, en ? QADATA.in1.enA : QADATA.in1.zhA, en ? QADATA.in1.enS : QADATA.in1.zhS, false);
+        pushChat(document.querySelector('#chat-log'), q, en() ? QADATA.in1.enA : QADATA.in1.zhA, en() ? QADATA.in1.enS : QADATA.in1.zhS, false);
       }
       inp.value = '';
     });
   }
 
-  /* proposal scope calculator */
+  /* ---------- PROPOSAL: scope calculator ---------- */
   function calcScope() {
     var box = document.querySelector('#calc-box');
     if (!box) return;
-    var opts = box.querySelectorAll('input:checked');
     var base = 0;
-    opts.forEach(function (o) { base += parseFloat(o.getAttribute('data-val') || '0'); });
-    var lo = Math.round(base * 0.8), hi = Math.round(base * 1.25);
-    lo = Math.max(5, Math.min(lo, 15)); hi = Math.max(lo, Math.min(hi, 15));
+    box.querySelectorAll('input:checked').forEach(function (o) { base += parseFloat(o.getAttribute('data-val') || '0'); });
+    var lo = Math.max(5, Math.min(Math.round(base * 0.8), 15));
+    var hi = Math.max(lo, Math.min(Math.round(base * 1.25), 15));
     var out = document.querySelector('#calc-range');
-    if (out) out.textContent = (LANG === 'en' ? 'CNY ' : '¥') + lo + ' – ' + hi + (LANG === 'en' ? '万' : ' 万');
+    if (out) out.textContent = (en() ? 'CNY ' : '¥') + lo + ' – ' + hi + (en() ? '万' : ' 万');
     var desc = document.querySelector('#calc-desc');
-    if (desc) desc.textContent = (LANG === 'en')
+    if (desc) desc.textContent = en()
       ? 'Illustrative range based on selected scope; the formal 11-page assessment estimated CNY 50K–150K and was adopted by company leadership for follow-up. Not a signed contract.'
       : '按所选范围演示的估算区间；正式 11 页数字化评估方案给出人民币 5–15 万元 MVP 范围，并获领导采纳纳入后续推进，为方案估算而非成交合同。';
   }
@@ -303,11 +425,10 @@
   if (document.querySelector('#calc-box')) calcScope();
 
   function refreshDynamic() {
-    renderOrbit(); renderBoard(); calcScope();
+    renderLadder(); renderPriceChart(); renderBoard(); renderFlow(); renderNews(); calcScope();
     var log = document.querySelector('#chat-log');
-    if (log) log.innerHTML = '';
-    if (document.querySelector('#chat-log')) answerQA('in1');
+    if (log) { log.innerHTML = ''; answerQA('in1'); }
   }
   window.refreshDynamic = refreshDynamic;
-  setLang(LANG);
+  applyLang(LANG);
 })();

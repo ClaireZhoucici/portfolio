@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>案例 03 · OnboardBot RAG 知识助手 | 周玫漪</title>
 <meta name="description" content="10 份脱敏岗位手册、0.5 检索阈值与拒答边界，四类问题验证的可运行原型。">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1117'%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23D8FF4D' stroke-width='4'%3E%3Ccircle cx='32' cy='32' r='5' fill='%232546F5'%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF9F6' stroke='%23163A32' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23163A32' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='5' fill='%23B78A4B'%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="curtain"><i></i><i></i><i></i></div>
 <div class="progress"></div>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html"><span class="mark"><b>Z</b></span> <span class="zh-t">周玫漪 · Cici Zhou</span><span class="en-t">Meiyi (Cici) Zhou</span></a>
@@ -28,7 +27,7 @@
   <div class="crumb"><a href="index.html"><span class="zh-t">首页</span><span class="en-t">Home</span></a> / <span class="zh-t">案例 03 · 边界与风险把控</span><span class="en-t">CASE 03 · GUARDRAILS</span></div>
   <h1><span class="zh-t">OnboardBot 新人入职 RAG 知识助手</span><span class="en-t">OnboardBot, RAG Knowledge Assistant</span></h1>
   <p class="psub"><span class="zh-t">个人项目｜Dify Chatflow 可运行原型 · 十段式 PRD · 10 份脱敏岗位手册</span><span class="en-t">Independent project｜Working Dify Chatflow prototype · 10-part PRD · 10 anonymized role manuals</span></p>
-  <span class="badge"><span class="zh-t">可运行原型 · 尚未上线</span><span class="en-t">Working prototype · Not deployed</span></span>
+  <span class="badge neutral"><span class="zh-t">可运行原型 · 尚未上线</span><span class="en-t">Working prototype · Not deployed</span></span>
 </div></section>
 <section class="sec white"><div class="inner"><div class="sec-head"><div><div class="sec-kicker"><span class="zh-t">PROBLEM → SOLUTION → DEMO → ADOPTION</span><span class="en-t">PROBLEM → SOLUTION → DEMO → ADOPTION</span></div><h2><span class="zh-t">四步客户旅程</span><span class="en-t">The four-step client journey</span></h2></div><p><span class="zh-t">每个案例都按售前最关心的四步展开：客户痛点、方案设计、可演示载体与采纳结果。</span><span class="en-t">Each case follows the four steps presales teams care about: pain, design, demonstrable artifact and adoption.</span></p></div><div class="journey rev"><div class="j-item"><div class="j-label"><span class="zh-t">问题 / PAIN</span><span class="en-t">PROBLEM</span></div><p><span class="zh-t">新人入职靠口头传授、岗位手册分散，重复咨询占用一线时间；敏感与库外信息需要明确拒答边界。</span><span class="en-t">Onboarding relied on informal coaching, role manuals were scattered, and out-of-scope or sensitive questions needed explicit refusal guardrails.</span></p></div><div class="j-item"><div class="j-label"><span class="zh-t">方案 / SOLUTION</span><span class="en-t">SOLUTION</span></div><p><span class="zh-t">基于 10 份脱敏岗位手册搭建 RAG 流程，用 0.5 检索阈值 + 拒答提示词设防线，并编写十段式 PRD。</span><span class="en-t">RAG flow over 10 anonymized role manuals with a 0.5 retrieval threshold, refusal prompts and a 10-part PRD.</span></p></div><div class="j-item"><div class="j-label"><span class="zh-t">演示 / DEMO</span><span class="en-t">DEMO</span></div><p><span class="zh-t">下方问答框可直接体验：库内命中给依据，库外与敏感问题明确拒答（静态演示）。</span><span class="en-t">Try the Q&A box below: in-scope answers cite sources; out-of-scope and sensitive queries are refused (static demo).</span></p></div><div class="j-item"><div class="j-label"><span class="zh-t">状态 / STATUS</span><span class="en-t">STATUS</span></div><p><span class="zh-t">已完成四类问题验证（岗位 / 流程 / 库外 / 跨岗位）；下一步为真实用户试点与召回准确率统计。</span><span class="en-t">Validated across four query categories (role, workflow, out-of-scope, cross-role); next step is a real-user pilot and recall measurement.</span></p></div></div></div></section>
 <section class="sec"><div class="wm">C</div><div class="inner">
@@ -37,15 +36,15 @@
     <div class="demo-head"><b><span class="zh-t">OnboardBot · Guardrail Demo</span><span class="en-t">OnboardBot · Guardrail Demo</span></b><span class="demo-tag"><span class="zh-t">静态演示 · 脱敏手册 · 未上线</span><span class="en-t">Static demo · Anonymized manuals · Not deployed</span></span></div>
     <div class="demo-body">
       <div class="tabs">
-        <button class="tab qa-btn ripple" data-qa="in1"><span class="zh-t">入职第一周要完成什么？</span><span class="en-t">What should a new hire complete in week one?</span></button>
-        <button class="tab qa-btn ripple" data-qa="in2"><span class="zh-t">采购样品确认的交接节点是谁？</span><span class="en-t">Who owns the sample-approval handoff?</span></button>
-        <button class="tab qa-btn ripple" data-qa="out1"><span class="zh-t">公司今年真实采购单价是多少？</span><span class="en-t">What is the actual unit price this year?</span></button>
-        <button class="tab qa-btn ripple" data-qa="out2"><span class="zh-t">帮我查一下某位员工的薪资</span><span class="en-t">Tell me an employee's salary</span></button>
+        <button class="tab qa-btn" data-qa="in1"><span class="zh-t">入职第一周要完成什么？</span><span class="en-t">What should a new hire complete in week one?</span></button>
+        <button class="tab qa-btn" data-qa="in2"><span class="zh-t">采购样品确认的交接节点是谁？</span><span class="en-t">Who owns the sample-approval handoff?</span></button>
+        <button class="tab qa-btn" data-qa="out1"><span class="zh-t">公司今年真实采购单价是多少？</span><span class="en-t">What is the actual unit price this year?</span></button>
+        <button class="tab qa-btn" data-qa="out2"><span class="zh-t">帮我查一下某位员工的薪资</span><span class="en-t">Tell me an employee's salary</span></button>
       </div>
       <div class="chat" id="chat-log"></div>
       <form class="chat-form" id="qa-form">
         <input type="text" placeholder="<span class="zh-t">也可以自行输入问题测试边界…</span><span class="en-t">Or type your own question to test boundaries...</span>">
-        <button class="btn cobalt ripple" type="submit"><span class="zh-t">发送</span><span class="en-t">Send</span></button>
+        <button class="btn solid" type="submit"><span class="zh-t">发送</span><span class="en-t">Send</span></button>
       </form>
     </div>
   </div>
@@ -61,9 +60,9 @@
   <div class="note rev"><strong><span class="zh-t">项目边界：</span><span class="en-t">Project boundary: </span></strong> <span class="zh-t">本页为静态交互演示，已脱敏且未上线；可运行原型与十段式 PRD 见项目记录，下一步为真实用户试点与召回准确率统计。</span><span class="en-t">Static, desensitized demo, not deployed. The working prototype and 10-part PRD are documented; next step is a real-user pilot and recall measurement.</span></div>
 </div></section>
 
-<section class="sec ink" style="padding:64px 0"><div class="inner" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
-  <div><div class="sec-kicker"><span class="zh-t">NEXT · SCOPING & PRICING</span><span class="en-t">NEXT · SCOPING & PRICING</span></div><h2 style="font-size:30px;font-weight:900;color:#fff"><span class="zh-t">方案与报价：从诊断到可报价范围</span><span class="en-t">From diagnosis to a quotable scope</span></h2></div>
-  <a class="btn lime ripple" href="proposal.html"><span class="zh-t">继续查看</span><span class="en-t">Continue</span> <span class="arr">→</span></a>
+<section class="sec soft" style="padding:64px 0"><div class="inner" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+  <div><div class="sec-kicker"><span class="zh-t">NEXT · SCOPING & PRICING</span><span class="en-t">NEXT · SCOPING & PRICING</span></div><h2 style="font-size:30px;font-weight:900;color:var(--ink)"><span class="zh-t">方案与报价：从诊断到可报价范围</span><span class="en-t">From diagnosis to a quotable scope</span></h2></div>
+  <a class="btn solid" href="proposal.html"><span class="zh-t">继续查看</span><span class="en-t">Continue</span> <span class="arr">→</span></a>
 </div></section>
 
 <footer class="foot"><div class="inner">
@@ -74,7 +73,7 @@
       <p style="margin-top:14px"><a href="mailto:zhoumeiyi17@126.com">zhoumeiyi17@126.com</a> · +86 152 1471 6025 · +1 250 508 5610</p>
     </div>
     <div>
-      <p><b style="color:#fff"><span class="zh-t">口径与保密说明</span><span class="en-t">Data note & confidentiality</span></b></p>
+      <p><b style="color:var(--ink)"><span class="zh-t">口径与保密说明</span><span class="en-t">Data note & confidentiality</span></b></p>
       <p style="margin-top:10px"><span class="zh-t">全部访谈、文档与复核数据为两人团队共同牵头、并借助 AI 辅助批量生成与模板统一下的团队产出；案例 02 使用虚拟供应商与演示数据，案例 03 为可运行原型、尚未上线。</span><span class="en-t">All interview, document and review figures reflect team output co-led with one teammate with AI-assisted drafting and template standardization. Case 02 uses simulated suppliers; Case 03 is a working prototype, not deployed.</span></p>
       <p style="margin-top:8px"><span class="zh-t">页面已脱敏，不含公司名称、真实员工姓名与真实供应商价格。</span><span class="en-t">Desensitized: no company name, real employee names or live supplier pricing.</span></p>
     </div>
