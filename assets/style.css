@@ -61,6 +61,7 @@ html[lang="en"] .hero h1{font-size:clamp(28px,2.95vw,38px);line-height:1.22}
 .hero-contacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:11px;color:var(--muted)}
 .hero-contacts a{border-bottom:1px solid var(--line-2)}
 .hero-contacts a:hover{color:var(--ink);border-color:var(--gold)}
+.hero-contacts a.dl-link{color:var(--ink);font-weight:800;border-bottom:2px solid var(--gold)}
 
 /* functional orbit: click a ring node -> stage + evidence + metric sync */
 .orbit-stage{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -522,6 +523,9 @@ html[lang="en"] .ins .num.en-t{display:block}
 .cm-acts{display:flex;gap:10px;flex-wrap:wrap}
 .cm-phones{font-size:11.5px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .cm-tip{font-size:11px;color:var(--ok);font-weight:700;margin-top:8px;min-height:16px}
+.cm-dl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px}
+.cm-dl a{color:var(--ink);font-weight:800;border-bottom:1px solid var(--gold);text-decoration:none;padding-bottom:2px}
+.cm-dl a:hover{color:var(--gold)}
 
 /* case 02 — governance evidence strip + field-level before/after + rewriting lab */
 .gov-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line-2);background:var(--card);margin-bottom:22px}
