@@ -48,7 +48,12 @@
           var key = b.getAttribute('data-tab');
           btns.forEach(function (x) { x.classList.toggle('on', x === b); });
           document.querySelectorAll('[data-panelgroup="' + name + '"]').forEach(function (p) {
-            p.classList.toggle('on', p.getAttribute('data-panel') === key);
+            var show = p.getAttribute('data-panel') === key;
+            p.classList.toggle('on', show);
+            if (show) {
+              p.classList.add('in');
+              p.querySelectorAll('.on-reveal').forEach(function (r) { r.classList.add('in'); });
+            }
           });
           if (key === 'p5' && typeof restartNewsBar === 'function') restartNewsBar();
         });
@@ -60,17 +65,17 @@
   /* ---------- HOME: functional orbit (click node / label / metric -> evidence) ---------- */
   var ORBIT = [
     { center: 'Problem', sub: bi('— 访谈与诊断', '— DISCOVERY'), arc: 552,
-      stat: '47', unit: bi('场访谈 · 9 项流程痛点', 'interviews · 9 workflow pain points'),
-      text: bi('两人团队共同牵头一线访谈与 4 天驻场，复核 233 份岗位文件，把散乱诉求收敛为可讨论的问题清单。', 'Co-led 47 front-line interviews and 4 days on-site with one teammate, reviewed 233 documents, and converged scattered inputs into a discussable gap list.'),
-      href: 'case-02.html', link: bi('看诊断案例 →', 'Open diagnosis case →') },
+      stat: '47', unit: bi('场访谈 · 9 项流程痛点', 'role-holder interviews · 9 workflow pain points'),
+      text: bi('两人团队共同牵头一线访谈与 4 天驻场，复核 233 份岗位文件，把散乱诉求收敛为可讨论的问题清单。', 'Co-led 47 interviews and four days on-site with one teammate; cross-checked 233 documents and turned scattered complaints into a short, agreed problem list.'),
+      href: 'case-02.html', link: bi('看诊断案例 →', 'See the diagnosis →') },
     { center: 'Solution', sub: bi('— 可演示方案', '— SOLUTION'), arc: 322,
       stat: '5', unit: bi('个精选亮点 · 同源演示', 'highlights · same leadership demo'),
-      text: bi('从 6 模块体系中精选价格走势、五维评估、询价核价、AI 寻源与资讯溯源 5 个亮点，每处都可点击看到判断逻辑。', 'Five decision-critical highlights from the six-module leadership demo: price trend, 5-dim scoring, exact-match quote check, AI sourcing and traceable news.'),
-      href: 'case-01.html', link: bi('看可点击看板 →', 'Open clickable dashboard →') },
+      text: bi('从 6 模块体系中精选价格走势、五维评估、询价核价、AI 寻源与资讯溯源 5 个亮点，每处都可点击看到判断逻辑。', 'Five parts of the six-module demo that changed a decision: price trends, supplier scoring, quote checks, AI sourcing and sourced market news.'),
+      href: 'case-01.html', link: bi('看可点击看板 →', 'Try the dashboard →') },
     { center: 'Adoption', sub: bi('— 领导采纳', '— ADOPTION'), arc: 46,
-      stat: '4', unit: bi('项核心交付获领导采纳', 'core deliverables adopted'),
-      text: bi('文档体系、整改对照、评估方案与供应商看板均获公司领导采纳；评估方案给出 13 周三阶段与人民币 5–15 万元 MVP 范围。', 'Document set, remediation map, assessment and supplier dashboard were adopted by leadership; assessment scoped a 13-week roadmap and CNY 50K–150K MVP.'),
-      href: 'proposal.html', link: bi('看方案与报价 →', 'Open scope & pricing →') }
+      stat: '4', unit: bi('项核心交付获领导采纳', 'core deliverables signed off'),
+      text: bi('文档体系、整改对照、评估方案与供应商看板均获公司领导采纳；评估方案给出 13 周三阶段与人民币 5–15 万元 MVP 范围。', 'Leadership approved the role documents, fix list, assessment and supplier dashboard. The assessment set out a 13-week plan and an MVP estimate of CNY 50K–150K.'),
+      href: 'proposal.html', link: bi('看方案与报价 →', 'See scope & estimate →') }
   ];
   var orbitIdx = 0;
   function setStage(i, animate) {
@@ -88,7 +93,14 @@
     var arc = document.querySelector('#o-arc');
     if (arc) arc.setAttribute('stroke-dashoffset', d.arc);
     var c = document.querySelector('#o-center'), cs = document.querySelector('#o-center-sub');
-    if (c) c.textContent = d.center;
+    if (c) {
+      c.textContent = d.center;
+      if (animate) {
+        c.classList.remove('swap');
+        void c.getBoundingClientRect();
+        c.classList.add('swap');
+      }
+    }
     if (cs) cs.textContent = d.sub;
     var box = document.querySelector('#evidence');
     if (!box) return;
@@ -120,7 +132,7 @@
       a: [3860, 3890, 3920, 3950, 3930, 3910, 3940, 3920],
       b: [3820, 3890, 3880, 3900, 3860, 3910, 3870, 3850],
       marks: true,
-      note: bi('4 笔采购加权均价 3,850，同期市场 3,920，偏差 -1.8%（买对）；红点表示高于同期市场。', '4 purchases weighted avg 3,850 vs market 3,920, variance -1.8% (bought well); red marks indicate above market.')
+      note: bi('4 笔采购加权均价 3,850，同期市场 3,920，偏差 -1.8%（买对）；红点表示高于同期市场。', '4 purchases averaged 3,850 vs market 3,920, -1.8% (below market); red dots mean above market.')
     },
     day: {
       title: bi('日视图：Mysteel 天津网价走势（示意）', 'Daily view: Tianjin market rate (illustrative)'),
@@ -235,7 +247,7 @@
   };
   var DIMS = ['quality', 'delivery', 'price', 'service', 'cooperation'];
   var DIMN = { zh: ['质量','交期','价格','服务','配合'], en: ['Quality','Delivery','Price','Service','Cooperation'] };
-  var CONCL = { A: bi('可准入', 'Admit'), B: bi('待观察', 'Watch'), C: bi('不建议', 'Not recommended'), D: bi('待评估', 'Reassess') };
+  var CONCL = { A: bi('可准入', 'Approve'), B: bi('待观察', 'Monitor'), C: bi('不建议', 'Hold'), D: bi('待评估', 'Re-evaluate') };
   var roleKey = 'specialist', supId = 'S06';
   function grade(t) { return t >= 4.2 ? 'A' : (t >= 3.5 ? 'B' : (t >= 2.8 ? 'C' : 'D')); }
   function score(s, w) { return Math.round((s.quality*w.quality + s.delivery*w.delivery + s.price*w.price + s.service*w.service + s.cooperation*w.cooperation)*100)/100; }
@@ -311,8 +323,8 @@
       var open = box.style.display !== 'none';
       box.style.display = open ? 'none' : 'block';
       ht.classList.toggle('on', !open);
-      ht.innerHTML = open ? bi('展开历史价基准对照（3 条）', 'Show historical benchmarks (3)')
-                          : bi('收起历史价基准对照', 'Hide historical benchmarks');
+      ht.innerHTML = open ? bi('展开历史价基准对照（3 条）', 'Show 3 past-price benchmarks')
+                          : bi('收起历史价基准对照', 'Hide past-price benchmarks');
     });
   }
 
@@ -320,13 +332,13 @@
   var FLOW = [
     { title: bi('AI 线索 · 24 条待核', 'AI leads · 24 to verify'),
       text: bi('从公开渠道按品类与资质自动筛出线索，只记录公开可核实信息；联系方式标「演示-待核验」，疑似同一家公司提示人工比对，不自动合并。', 'Leads screened from public channels by category and credentials. Only verifiable public fields are recorded; contacts marked "demo - to verify"; suspected duplicates flagged for human comparison, never auto-merged.'),
-      gate: bi('闸门：人工核验来源与主体唯一性后才可转候选。', 'Gate: human verification of source and entity uniqueness before becoming a candidate.') },
+      gate: bi('闸门：人工核验来源与主体唯一性后才可转候选。', 'Checkpoint: a person verifies the source and company identity before it becomes a candidate.') },
     { title: bi('候选 · 9 家审核中', 'Candidates · 9 under review'),
       text: bi('按渠道、工厂、资质、联系方式 / 链接筛选候选，缩小优先跟进范围；展开可见物料、规格与参考价，链接直达供应商详情页。', 'Filter by channel, factory, credentials and links to narrow priorities; expandable materials, specs and reference prices with direct links to supplier detail pages.'),
-      gate: bi('闸门：转正前不打分、不触发预警，避免未核实主体进入绩效体系。', 'Gate: no scoring or alerts before approval, keeping unverified entities out of performance tracking.') },
+      gate: bi('闸门：转正前不打分、不触发预警，避免未核实主体进入绩效体系。', 'Checkpoint: no scores or alerts before approval, so unverified companies stay out of the scorecard.') },
     { title: bi('在用 · 8 家已建档', 'Active · 8 on file'),
       text: bi('审核通过后进入供应商总表，作为唯一档案与评分入口；质量、交期、价格、服务、配合五维打分与准入结论集中呈现。', 'Approved suppliers enter the single master profile and scoring table, with five-dimension scores and admission conclusions in one place.'),
-      gate: bi('闸门：导入、改分、审核权限分离，变更写审计日志、不物理删除。', 'Gate: import, scoring and approval rights are separated; changes are audit-logged, never physically deleted.') }
+      gate: bi('闸门：导入、改分、审核权限分离，变更写审计日志、不物理删除。', 'Checkpoint: importing, scoring and approving are separate permissions. Every change is logged; nothing is hard-deleted.') }
   ];
   var flowIdx = 0;
   function renderFlow() {
@@ -407,35 +419,35 @@
   var NEWS = [
     { cat: bi('原材料行情', 'Materials'), src: 'Mysteel 我的钢铁网', url: 'https://www.mysteel.com/', date: 'DEMO · 2026-12',
       t: bi('演示样例：镀锌板现货网价周度波动跟踪', 'Sample: weekly galvanized sheet spot-price movement'),
-      d: bi('演示文案，非真实新闻。用于展示行情与采购价同图对照的数据入口，以及来源与日期标注方式。', 'Illustrative copy, not live news. Shows how market data enters the price-benchmark chart with source and date labels.'),
+      d: bi('演示文案，非真实新闻。用于展示行情与采购价同图对照的数据入口，以及来源与日期标注方式。', 'Sample text, not a live news item. Shows how market data enters the price-benchmark chart with source and date labels.'),
       link: bi('与仪表盘价格走势联动，辅助判断议价时机', 'Links to the price-trend chart for negotiation timing') },
     { cat: bi('美国关税', 'US Tariffs'), src: 'USTR', url: 'https://ustr.gov/', date: 'DEMO · 2026-12',
       t: bi('演示样例：户外休闲品类关税动态调整提示', 'Sample: tariff adjustment watch for outdoor leisure categories'),
-      d: bi('演示文案，非真实新闻。展示关税动态如何按品类归类并推送至采购与管理层。', 'Illustrative copy, not live news. Shows how tariff updates are categorized and routed to procurement and management.'),
+      d: bi('演示文案，非真实新闻。展示关税动态如何按品类归类并推送至采购与管理层。', 'Sample text, not a live news item. Shows how tariff updates are categorized and routed to procurement and management.'),
       link: bi('与供应商预警联动，提示报价重议与备选寻源', 'Links to supplier alerts for renegotiation or alternate sourcing') },
     { cat: bi('进出口政策', 'Trade Policy'), src: bi('中国海关总署 / 商务部', 'China Customs / MOFCOM'), url: 'http://www.customs.gov.cn/', date: 'DEMO · 2026-12',
       t: bi('演示样例：出口报关与史料的合规口径更新', 'Sample: export declaration and documentation compliance update'),
-      d: bi('演示文案，非真实新闻。展示政策类资讯的原文链接可点开核对，避免二手转述失真。', 'Illustrative copy, not live news. Demonstrates direct original-source links to avoid distorted second-hand summaries.'),
+      d: bi('演示文案，非真实新闻。展示政策类资讯的原文链接可点开核对，避免二手转述失真。', 'Sample text, not a live news item. Demonstrates direct original-source links to avoid distorted second-hand summaries.'),
       link: bi('与采购交接节点联动，更新合规检查项', 'Links to procurement handoff checklists') },
     { cat: bi('汇率', 'FX'), src: 'Reuters', url: 'https://www.reuters.com/', date: 'DEMO · 2026-12',
       t: bi('演示样例：加元 / 人民币汇率波动观察', 'Sample: CAD / CNY FX movement watch'),
-      d: bi('演示文案，非真实新闻。展示外部宏观信息如何与进口主材成本口径并列查阅。', 'Illustrative copy, not live news. Shows how macro signals sit alongside imported-material cost bases.'),
+      d: bi('演示文案，非真实新闻。展示外部宏观信息如何与进口主材成本口径并列查阅。', 'Sample text, not a live news item. Shows how macro signals sit alongside imported-material cost bases.'),
       link: bi('辅助核算进口报价的成本区间', 'Supports cost-range checks on imported quotes') },
     { cat: bi('海运', 'Freight'), src: 'Reuters', url: 'https://www.reuters.com/', date: 'DEMO · 2026-12',
       t: bi('演示样例：美西航线运价与交期波动提示', 'Sample: US West Coast freight rate and transit-time watch'),
-      d: bi('演示文案，非真实新闻。展示运价变化与供应商交期评估的组合视角。', 'Illustrative copy, not live news. Combines freight movement with supplier delivery assessments.'),
+      d: bi('演示文案，非真实新闻。展示运价变化与供应商交期评估的组合视角。', 'Sample text, not a live news item. Combines freight movement with supplier delivery assessments.'),
       link: bi('与交期评分和陆运天数估算联动', 'Links to delivery scoring and transit-day estimates') },
     { cat: bi('钢铁产能', 'Steel Output'), src: 'Mysteel 我的钢铁网', url: 'https://www.mysteel.com/', date: 'DEMO · 2026-12',
       t: bi('演示样例：重点钢厂开工率与库存周报入口', 'Sample: mill utilization and inventory weekly entry'),
-      d: bi('演示文案，非真实新闻。展示产能与库存指标如何作为价格趋势判断的背景信息。', 'Illustrative copy, not live news. Provides context behind price-trend readings.'),
+      d: bi('演示文案，非真实新闻。展示产能与库存指标如何作为价格趋势判断的背景信息。', 'Sample text, not a live news item. Provides context behind price-trend readings.'),
       link: bi('辅助判断大盘同步上涨还是单家异常抬价', 'Helps distinguish market-wide rises from single-supplier hikes') },
     { cat: bi('环保政策', 'Env. Policy'), src: bi('商务部 / 权威站点', 'MOFCOM / Authority'), url: 'https://www.mofcom.gov.cn/', date: 'DEMO · 2026-12',
       t: bi('演示样例：表面处理与排放合规要求跟踪', 'Sample: surface-treatment and emissions compliance watch'),
-      d: bi('演示文案，非真实新闻。展示合规风险如何沉淀为供应商资质核验项。', 'Illustrative copy, not live news. Shows how compliance risks become supplier credential checks.'),
+      d: bi('演示文案，非真实新闻。展示合规风险如何沉淀为供应商资质核验项。', 'Sample text, not a live news item. Shows how compliance risks become supplier credential checks.'),
       link: bi('与准入资质校验联动', 'Links to admission credential checks') },
     { cat: bi('行业快讯', 'Industry'), src: '上海期货交易所', url: 'https://www.shfe.com.cn/', date: 'DEMO · 2026-12',
       t: bi('演示样例：钢材期货主力合约波动提示', 'Sample: steel futures front-month movement watch'),
-      d: bi('演示文案，非真实新闻。展示交易所公开数据作为行情参照的接入位置。', 'Illustrative copy, not live news. Shows where exchange data enters as a market reference.'),
+      d: bi('演示文案，非真实新闻。展示交易所公开数据作为行情参照的接入位置。', 'Sample text, not a live news item. Shows where exchange data enters as a market reference.'),
       link: bi('辅助判断锁定框架价或分批采购的时机', 'Supports framework-price vs staggered-purchase timing') }
   ];
   var newsIdx = 0, newsTimer = null, newsHover = false, newsUserPaused = false;
@@ -457,7 +469,7 @@
     var d = NEWS[newsIdx];
     box.innerHTML = '<div class="nt-meta">' + d.cat + ' · ' + d.src + ' · ' + d.date + ' · ' + bi('演示样例，非真实新闻', 'Illustrative sample, not live news') + '</div>' +
       '<h4>' + d.t + '</h4><p>' + d.d + '</p>' +
-      '<a href="' + d.url + '" target="_blank" rel="noopener">' + bi('前往权威来源站点核对原文', 'Open authoritative source site') + ' ↗</a>' +
+      '<a href="' + d.url + '" target="_blank" rel="noopener">' + bi('前往权威来源站点核对原文', 'Open original source') + ' ↗</a>' +
       '<div style="margin-top:8px;font-size:10.5px;color:var(--gold);font-weight:700">' + d.link + '</div>';
     box.classList.remove('nt-in');
     void box.offsetWidth;
@@ -547,10 +559,10 @@
     var lo = Math.max(5, Math.min(Math.round(base * 0.8), 15));
     var hi = Math.max(lo, Math.min(Math.round(base * 1.25), 15));
     var out = document.querySelector('#calc-range');
-    if (out) out.textContent = (en() ? 'CNY ' : '¥') + lo + ' – ' + hi + (en() ? '万' : ' 万');
+    if (out) out.textContent = en() ? 'CNY ' + (lo * 10) + 'K – ' + (hi * 10) + 'K' : '¥' + lo + ' – ' + hi + ' 万';
     var desc = document.querySelector('#calc-desc');
     if (desc) desc.textContent = en()
-      ? 'Illustrative range based on selected scope; the formal 11-page assessment estimated CNY 50K–150K and was adopted by company leadership for follow-up. Not a signed contract.'
+      ? 'Ballpark for the modules ticked. The 11-page assessment put the MVP at CNY 50K–150K and leadership accepted it for follow-up. Not a signed contract.'
       : '按所选范围演示的估算区间；正式 11 页数字化评估方案给出人民币 5–15 万元 MVP 范围，并获领导采纳纳入后续推进，为方案估算而非成交合同。';
   }
   document.querySelectorAll('#calc-box input').forEach(function (i) { i.addEventListener('change', calcScope); });
@@ -597,19 +609,22 @@
       counters.forEach(animateCount);
     }
   }
-  var revealEls = document.querySelectorAll('.case-card, .tile, .ins, .phase');
+  var revealEls = document.querySelectorAll(
+    '.case-card, .tile, .ins, .phase, .sec-head, .journey .j-item, .cap, .pit, .note, ' +
+    '.demo-frame, .calc, .flow3, .gov, .ba>div, .sales-in>div, .cta-in>div, .sales-stats>div, .tl-career, .pitfalls .pit'
+  );
   if (revealEls.length && 'IntersectionObserver' in window) {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) {
       revealEls.forEach(function (el, i) {
-        el.classList.add('reveal');
-        el.style.transitionDelay = ((i % 3) * 70) + 'ms';
+        el.classList.add('reveal', 'on-reveal');
+        el.style.transitionDelay = ((i % 4) * 65) + 'ms';
       });
       var rio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
         });
-      }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: .06, rootMargin: '0px 0px -18px 0px' });
       revealEls.forEach(function (el) { rio.observe(el); });
     }
   }
