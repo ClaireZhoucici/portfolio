@@ -50,6 +50,7 @@
           document.querySelectorAll('[data-panelgroup="' + name + '"]').forEach(function (p) {
             p.classList.toggle('on', p.getAttribute('data-panel') === key);
           });
+          if (key === 'p5' && typeof restartNewsBar === 'function') restartNewsBar();
         });
       });
     });
@@ -61,11 +62,11 @@
     { center: 'Problem', sub: bi('— 访谈与诊断', '— DISCOVERY'), arc: 552,
       stat: '47', unit: bi('场访谈 · 9 项流程痛点', 'interviews · 9 workflow pain points'),
       text: bi('两人团队共同牵头一线访谈与 4 天驻场，复核 233 份岗位文件，把散乱诉求收敛为可讨论的问题清单。', 'Co-led 47 front-line interviews and 4 days on-site with one teammate, reviewed 233 documents, and converged scattered inputs into a discussable gap list.'),
-      href: 'case-01.html', link: bi('看诊断案例 →', 'Open diagnosis case →') },
+      href: 'case-02.html', link: bi('看诊断案例 →', 'Open diagnosis case →') },
     { center: 'Solution', sub: bi('— 可演示方案', '— SOLUTION'), arc: 322,
       stat: '5', unit: bi('个精选亮点 · 同源演示', 'highlights · same leadership demo'),
       text: bi('从 6 模块体系中精选价格走势、五维评估、询价核价、AI 寻源与资讯溯源 5 个亮点，每处都可点击看到判断逻辑。', 'Five decision-critical highlights from the six-module leadership demo: price trend, 5-dim scoring, exact-match quote check, AI sourcing and traceable news.'),
-      href: 'case-02.html', link: bi('看可点击看板 →', 'Open clickable dashboard →') },
+      href: 'case-01.html', link: bi('看可点击看板 →', 'Open clickable dashboard →') },
     { center: 'Adoption', sub: bi('— 领导采纳', '— ADOPTION'), arc: 46,
       stat: '4', unit: bi('项核心交付获领导采纳', 'core deliverables adopted'),
       text: bi('文档体系、整改对照、评估方案与供应商看板均获公司领导采纳；评估方案给出 13 周三阶段与人民币 5–15 万元 MVP 范围。', 'Document set, remediation map, assessment and supplier dashboard were adopted by leadership; assessment scoped a 13-week roadmap and CNY 50K–150K MVP.'),
@@ -192,6 +193,20 @@
     s += '<text x="' + (L + 131) + '" y="' + (H - 1) + '" font-size="9.5" fill="#6B7570">' + (d.a === TL.month.a ? bi('冷轧板', 'Cold-rolled') : bi('公司采购价', 'Purchase price')) + '</text>';
     if (d.note) s += '<text x="' + L + '" y="42" font-size="9.5" fill="#2F6F52">' + d.note + '</text>';
     svg.innerHTML = s;
+    svg.querySelectorAll('path').forEach(function (p) {
+      try {
+        var len = p.getTotalLength();
+        var orig = p.getAttribute('stroke-dasharray') || 'none';
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        p.classList.add('chart-path');
+        p.addEventListener('animationend', function () {
+          p.style.strokeDasharray = orig;
+          p.style.strokeDashoffset = '';
+          p.classList.remove('chart-path');
+        });
+      } catch (e) {}
+    });
   }
   document.querySelectorAll('#tl-tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -327,6 +342,67 @@
   });
   if (document.querySelector('#flow-detail')) renderFlow();
 
+  /* ---------- HIGHLIGHT 4b: geographic point map + sidebar (no boundaries) ---------- */
+  var GEO = [
+    { id: 'ZJ', zh: '浙江', en: 'Zhejiang', x: 303, y: 246, n: 3, days: 1, cats: { zh: '五金冲压、喷涂', en: 'Metal stamping, coating' }, note: { zh: '候选最多且当日可达，优先现场审厂', en: 'Largest pool, same-day reach; prioritise on-site audits' } },
+    { id: 'JS', zh: '江苏', en: 'Jiangsu', x: 264, y: 188, n: 2, days: 2, cats: { zh: '钢材贸易、表面处理', en: 'Steel trading, surface treatment' }, note: { zh: '邻近基地，适合小批量试样', en: 'Close to base, good for pilot batches' } },
+    { id: 'SD', zh: '山东', en: 'Shandong', x: 210, y: 102, n: 1, days: 3, cats: { zh: '镀锌板、管材', en: 'Galvanized sheet, tube' }, note: { zh: '原材料端，适合比对市场网价', en: 'Raw-material side, useful for market-rate checks' } },
+    { id: 'HB', zh: '河北', en: 'Hebei', x: 135, y: 70, n: 1, days: 4, cats: { zh: '冷轧板、支架', en: 'Cold-rolled sheet, brackets' }, note: { zh: '距离较远，先线上核验资质', en: 'Farther away; verify credentials online first' } },
+    { id: 'GD', zh: '广东', en: 'Guangdong', x: 99, y: 368, n: 2, days: 4, cats: { zh: '包装、五金件', en: 'Packaging, hardware' }, note: { zh: '配套品类为主，按需补位', en: 'Complementary categories, add on demand' } }
+  ];
+  var geoId = 'ZJ';
+  function renderGeo() {
+    var svg = document.querySelector('#src-map');
+    if (!svg) return;
+    var isEn = en();
+    var hub = GEO[0];
+    var s = '<defs><pattern id="gdot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#16324F" opacity=".09"/></pattern></defs>' +
+      '<rect x="0" y="0" width="400" height="400" fill="url(#gdot)"/>';
+    [90, 170, 250].forEach(function (r, i) {
+      s += '<circle cx="' + hub.x + '" cy="' + hub.y + '" r="' + r + '" fill="none" stroke="#E86A33" stroke-opacity=".20" stroke-width="1" stroke-dasharray="3 6"/>';
+      if (i < 2) s += '<text x="' + hub.x + '" y="' + (hub.y - r - 5) + '" text-anchor="middle" font-size="8" fill="#B7A69A">' + (i ? '≈1000 km' : '≈500 km') + '</text>';
+    });
+    s += '<text x="' + hub.x + '" y="' + (hub.y + 42) + '" text-anchor="middle" font-size="8.5" fill="#B7A69A">' + bi('基地', 'Base') + '</text>';
+    GEO.forEach(function (p) {
+      if (p.id === hub.id) return;
+      var on = p.id === geoId;
+      s += '<line x1="' + hub.x + '" y1="' + hub.y + '" x2="' + p.x + '" y2="' + p.y + '" stroke="' + (on ? '#E86A33' : '#C9C2B8') + '" stroke-width="' + (on ? 1.8 : 1) + '" stroke-dasharray="' + (on ? '0' : '3 4') + '" opacity="' + (on ? 1 : .65) + '"/>';
+    });
+    GEO.forEach(function (p) {
+      var on = p.id === geoId;
+      var r = 6.5 + p.n * 1.7;
+      s += '<g class="geo-node" data-geo="' + p.id + '" style="cursor:pointer">';
+      if (on) s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (r + 12) + '" fill="#E86A33" opacity=".14"/>';
+      s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (r + 12) + '" fill="transparent"/>';
+      s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + (on ? '#E86A33' : '#16324F') + '" stroke="#FFFFFF" stroke-width="2"/>';
+      s += '<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" font-size="' + Math.min(13, r * 0.95) + '" font-weight="700" fill="#FFFFFF" pointer-events="none">' + p.n + '</text>';
+      s += '<text x="' + p.x + '" y="' + (p.y - r - 9) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (on ? '#E86A33' : '#16324F') + '" pointer-events="none">' + (isEn ? p.en : p.zh) + '</text>';
+      s += '</g>';
+    });
+    svg.innerHTML = s;
+    svg.querySelectorAll('.geo-node').forEach(function (g) {
+      g.addEventListener('click', function () { geoId = g.getAttribute('data-geo'); renderGeo(); });
+    });
+    var det = document.querySelector('#geo-detail');
+    if (det) {
+      var cur = GEO.filter(function (x) { return x.id === geoId; })[0] || GEO[0];
+      det.innerHTML = '<div class="gd-name">' + (isEn ? cur.en : cur.zh) + '</div>' +
+        '<div class="gd-stats"><div><b>' + cur.n + '</b><span>' + bi('家候选', 'candidates') + '</span></div><div><b>≈' + cur.days + '</b><span>' + bi('天陆运', 'days by road') + '</span></div></div>' +
+        '<p class="gd-cats"><b style="color:var(--ink)">' + bi('覆盖品类：', 'Categories: ') + '</b>' + (isEn ? cur.cats.en : cur.cats.zh) + '</p>' +
+        '<p class="gd-note">' + (isEn ? cur.note.en : cur.note.zh) + '</p>';
+    }
+    var list = document.querySelector('#geo-list');
+    if (list) {
+      list.innerHTML = GEO.map(function (p) {
+        return '<button class="geo-li' + (p.id === geoId ? ' on' : '') + '" data-geo="' + p.id + '"><span>' + (isEn ? p.en : p.zh) + '</span><span class="g-n">' + p.n + ' ' + bi('家', 'cand.') + '</span><span class="g-d">≈' + p.days + ' ' + bi('天', 'd') + '</span></button>';
+      }).join('');
+      list.querySelectorAll('.geo-li').forEach(function (b) {
+        b.addEventListener('click', function () { geoId = b.getAttribute('data-geo'); renderGeo(); });
+      });
+    }
+  }
+  if (document.querySelector('#src-map')) renderGeo();
+
   /* ---------- HIGHLIGHT 5: news ticker (functional rotation + source links) ---------- */
   var NEWS = [
     { cat: bi('原材料行情', 'Materials'), src: 'Mysteel 我的钢铁网', url: 'https://www.mysteel.com/', date: 'DEMO · 2026-12',
@@ -362,7 +438,19 @@
       d: bi('演示文案，非真实新闻。展示交易所公开数据作为行情参照的接入位置。', 'Illustrative copy, not live news. Shows where exchange data enters as a market reference.'),
       link: bi('辅助判断锁定框架价或分批采购的时机', 'Supports framework-price vs staggered-purchase timing') }
   ];
-  var newsIdx = 0, newsTimer = null, newsPaused = false;
+  var newsIdx = 0, newsTimer = null, newsHover = false, newsUserPaused = false;
+  function newsSetBarPaused() {
+    var bar = document.querySelector('#news-prog');
+    if (bar) bar.classList.toggle('paused', newsHover || newsUserPaused);
+  }
+  function restartNewsBar() {
+    var bar = document.querySelector('#news-prog');
+    if (!bar) return;
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = '';
+    newsSetBarPaused();
+  }
   function renderNews() {
     var box = document.querySelector('#news-card');
     if (!box) return;
@@ -371,23 +459,40 @@
       '<h4>' + d.t + '</h4><p>' + d.d + '</p>' +
       '<a href="' + d.url + '" target="_blank" rel="noopener">' + bi('前往权威来源站点核对原文', 'Open authoritative source site') + ' ↗</a>' +
       '<div style="margin-top:8px;font-size:10.5px;color:var(--gold);font-weight:700">' + d.link + '</div>';
+    box.classList.remove('nt-in');
+    void box.offsetWidth;
+    box.classList.add('nt-in');
     document.querySelectorAll('#news-tabs button').forEach(function (b, i) { b.classList.toggle('on', i === newsIdx); });
+    var cnt = document.querySelector('#news-count');
+    if (cnt) cnt.textContent = ('0' + (newsIdx + 1)).slice(-2) + ' / ' + ('0' + NEWS.length).slice(-2);
+    restartNewsBar();
   }
   document.querySelectorAll('#news-tabs button').forEach(function (b, i) {
     b.addEventListener('click', function () { newsIdx = i; renderNews(); });
   });
+  var newsPauseBtn = document.querySelector('#news-pause');
+  if (newsPauseBtn) {
+    newsPauseBtn.addEventListener('click', function () {
+      newsUserPaused = !newsUserPaused;
+      newsPauseBtn.innerHTML = newsUserPaused
+        ? '<span class="zh-t">继续轮播</span><span class="en-t">Resume</span>'
+        : '<span class="zh-t">暂停轮播</span><span class="en-t">Pause</span>';
+      newsPauseBtn.classList.toggle('on', newsUserPaused);
+      newsSetBarPaused();
+    });
+  }
   var newsCard = document.querySelector('#news-card');
   if (newsCard) {
-    newsCard.addEventListener('mouseenter', function () { newsPaused = true; });
-    newsCard.addEventListener('mouseleave', function () { newsPaused = false; });
+    newsCard.addEventListener('mouseenter', function () { newsHover = true; newsSetBarPaused(); });
+    newsCard.addEventListener('mouseleave', function () { newsHover = false; newsSetBarPaused(); });
     renderNews();
     newsTimer = setInterval(function () {
       var p5 = document.querySelector('[data-panelgroup="hl"][data-panel="p5"]');
-      if (!newsPaused && p5 && p5.classList.contains('on')) {
+      if (!newsHover && !newsUserPaused && p5 && p5.classList.contains('on')) {
         newsIdx = (newsIdx + 1) % NEWS.length;
         renderNews();
       }
-    }, 6000);
+    }, 5000);
     if (newsTimer && newsTimer.unref) newsTimer.unref();
   }
 
@@ -452,10 +557,63 @@
   if (document.querySelector('#calc-box')) calcScope();
 
   function refreshDynamic() {
-    setStage(orbitIdx, false); renderPriceChart(); renderBoard(); renderFlow(); renderNews(); calcScope();
+    setStage(orbitIdx, false); renderPriceChart(); renderBoard(); renderFlow(); renderGeo(); renderNews(); calcScope();
     var log = document.querySelector('#chat-log');
     if (log) { log.innerHTML = ''; answerQA('in1'); }
   }
+  /* ---------- MOTION: count-up numbers + scroll reveal (transform/opacity only after JS adds class) ---------- */
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    if (isNaN(target) || el.getAttribute('data-done') === '1') return;
+    el.setAttribute('data-done', '1');
+    var suffix = el.getAttribute('data-suffix') || '';
+    var prefix = el.getAttribute('data-prefix') || '';
+    var noSep = el.getAttribute('data-sep') === 'none';
+    function fmt(n) { return (!noSep && n >= 1000) ? n.toLocaleString('en-US') : String(n); }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { el.textContent = prefix + fmt(target) + suffix; return; }
+    var start = null, dur = 900;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + fmt(Math.round(target * eased)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + fmt(target) + suffix;
+    }
+    requestAnimationFrame(step);
+    setTimeout(function () { el.textContent = prefix + fmt(target) + suffix; }, 1400);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length) {
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { animateCount(en.target); cio.unobserve(en.target); }
+        });
+      }, { threshold: .35 });
+      counters.forEach(function (c) { cio.observe(c); });
+    } else {
+      counters.forEach(animateCount);
+    }
+  }
+  var revealEls = document.querySelectorAll('.case-card, .tile, .ins, .phase');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      revealEls.forEach(function (el, i) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = ((i % 3) * 70) + 'ms';
+      });
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+        });
+      }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
+      revealEls.forEach(function (el) { rio.observe(el); });
+    }
+  }
+
   window.refreshDynamic = refreshDynamic;
   applyLang(LANG);
 })();
