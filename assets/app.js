@@ -629,6 +629,47 @@
     }
   }
 
+  /* ---------- CONTACT: prefilled mailto + copy fallback (never a blank page) ---------- */
+  function openContact() {
+    var cm = document.querySelector('#contact-modal');
+    if (!cm) return;
+    var ml = document.querySelector('#cm-mail');
+    if (ml) ml.href = 'mailto:zhoumeiyi17@126.com?subject=' +
+      encodeURIComponent(en() ? 'Portfolio inquiry - Presales / Solutions' : '作品集沟通 · 售前 / 解决方案岗位');
+    var tip = document.querySelector('#cm-tip');
+    if (tip) tip.textContent = '';
+    cm.classList.add('open');
+    cm.setAttribute('aria-hidden', 'false');
+  }
+  function closeContact() {
+    var cm = document.querySelector('#contact-modal');
+    if (!cm) return;
+    cm.classList.remove('open');
+    cm.setAttribute('aria-hidden', 'true');
+  }
+  document.querySelectorAll('.js-contact').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); openContact(); });
+  });
+  var cmClose = document.querySelector('#cm-close');
+  if (cmClose) cmClose.addEventListener('click', closeContact);
+  var cmMask = document.querySelector('#contact-modal');
+  if (cmMask) cmMask.addEventListener('click', function (e) { if (e.target === cmMask) closeContact(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeContact(); });
+  var cmCopy = document.querySelector('#cm-copy');
+  if (cmCopy) cmCopy.addEventListener('click', function () {
+    var addr = 'zhoumeiyi17@126.com';
+    var done = function () {
+      var tip = document.querySelector('#cm-tip');
+      if (tip) tip.textContent = en() ? 'Copied. Paste it into your mail app.' : '已复制邮箱，可直接粘贴到收件人。';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, done);
+    else {
+      var ta = document.createElement('textarea'); ta.value = addr; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+
   window.refreshDynamic = refreshDynamic;
   applyLang(LANG);
 })();
